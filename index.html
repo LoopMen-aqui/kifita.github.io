@@ -93,7 +93,7 @@ p{margin:0}
 .ruler.left{top:0;bottom:0;left:4px;width:20px}
 .ruler span{position:absolute}
 
-.nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 0;flex-wrap:wrap}
+.nav{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 0;flex-wrap:wrap}
 .brand{font-family:var(--f-display);font-size:26px;letter-spacing:.02em;text-decoration:none;color:var(--cream);text-shadow:3px 3px 0 var(--mat-deep)}
 .nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 .nav a.pill{display:inline-block;text-decoration:none;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;background:rgba(var(--deep),.28);border:1px solid rgba(255,255,255,.35);transition:background .2s}
@@ -106,6 +106,8 @@ p{margin:0}
 @media (max-width:700px){.pal-switch{margin-left:6px;padding:4px 6px;gap:5px}.pal-switch button{width:20px;height:20px}}
 .lang-switch{display:inline-flex;padding:4px;gap:2px;border-radius:999px;background:rgba(var(--deep),.35);border:1px solid rgba(255,255,255,.4)}
 .lang-switch button{font-family:var(--f-mono);font-size:12.5px;font-weight:500;letter-spacing:.08em;padding:6px 12px;border-radius:999px;border:0;background:transparent;color:var(--cream);cursor:pointer}
+.lang-switch button{display:inline-flex;align-items:center;gap:6px}
+.lang-switch .fl{flex:none;width:18px;height:12px;border-radius:2px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
 .lang-switch button[aria-pressed="true"]{background:var(--cream);color:var(--mat-deep)}
 .lang-switch button:not([aria-pressed="true"]):hover{background:rgba(255,255,255,.15)}
 
@@ -1321,8 +1323,8 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 @media (max-width:700px){
   .stk{width:calc(var(--s) * .55)}
   .stk--sm,.stk:nth-child(3),.stk:nth-child(4){display:none}
-  .stk:nth-child(1){left:3%!important;top:104px!important}
-  .stk:nth-child(2){left:auto!important;right:3%;top:104px!important}
+  .stk:nth-child(1){left:3%!important;top:168px!important}
+  .stk:nth-child(2){left:auto!important;right:3%;top:168px!important}
   .spray-hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){ .stk{animation:none} }

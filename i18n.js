@@ -954,7 +954,11 @@
   const nav=document.querySelector('.nav');
   if(nav){
     const sw=document.createElement('div'); sw.className='lang-switch'; sw.setAttribute('role','group'); sw.setAttribute('aria-label','Idioma / Language / Idioma');
-    sw.innerHTML='<button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português">PT</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button><button type="button" data-lang="es" aria-pressed="false" lang="es" title="Español">ES</button>';
+    const FL={
+      br:'<svg class="fl" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#009C3B"/><path d="M15 2.5 27 10.5 15 18.5 3 10.5Z" fill="#FFDF00"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.6 9.6q4.4-1.2 8.8 1.4" stroke="#fff" stroke-width=".9" fill="none"/></svg>',
+      us:'<svg class="fl" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><path d="M0 0h30v1.6H0zm0 3.2h30v1.6H0zm0 3.2h30v1.6H0zm0 3.2h30v1.6H0zm0 3.3h30v1.6H0zm0 3.2h30v1.6H0zm0 3.2h30v1.6H0z" fill="#B22234"/><rect width="13" height="11.3" fill="#3C3B6E"/></svg>',
+      es:'<svg class="fl" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#C60B1E"/><rect y="5.25" width="30" height="10.5" fill="#FFC400"/></svg>'};
+    sw.innerHTML='<button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português">'+FL.br+'PT</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">'+FL.us+'EN</button><button type="button" data-lang="es" aria-pressed="false" lang="es" title="Español">'+FL.es+'ES</button>';
     sw.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b&&b.dataset.lang!==lang) apply(b.dataset.lang); });
     nav.appendChild(sw);
   }

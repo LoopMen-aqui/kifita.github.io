@@ -993,6 +993,63 @@ p{margin:0}
 #p-inercia .p-text h3 .l{transform:none}
 #p-inercia .print img{filter:saturate(.85)}
 
+/* Uma História da Mídia: sinal de TV, preto e ciano, letreiro com linhas de varredura e cursor piscando */
+#p-historia-midia{--th-bg:radial-gradient(60% 50% at 85% 10%,rgba(79,216,240,.16),transparent 65%),radial-gradient(50% 45% at 0% 100%,rgba(79,216,240,.08),transparent 60%),#050708;--th-ink:#D9E4E7;--th-h:#E9FBFF;--th-acc:#4FD8F0;--th-soft:#9FB3BA;--th-font:"Anton","Arial Narrow",Impact,sans-serif;--th-hover-ink:#050708;
+  --th-pat:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px)}
+#p-historia-midia .p-text h3{text-transform:uppercase;font-size:clamp(46px,5.8vw,84px);line-height:.92;letter-spacing:.02em;text-shadow:0 0 8px rgba(79,216,240,.9),0 0 26px rgba(79,216,240,.55);-webkit-mask:repeating-linear-gradient(0deg,#000 0 3px,rgba(0,0,0,.55) 3px 5px);mask:repeating-linear-gradient(0deg,#000 0 3px,rgba(0,0,0,.55) 3px 5px);animation:hm-glitch 7s steps(1) infinite}
+#p-historia-midia .p-text h3 .l{transform:none}
+#p-historia-midia .p-text h3::after{content:"_" / "";color:var(--th-acc);animation:cv-blink 1s steps(1) infinite}
+#p-historia-midia .print{transform:none;background:#000;border-radius:6px;box-shadow:0 0 0 1px rgba(79,216,240,.35),0 0 40px -6px rgba(79,216,240,.35),0 30px 60px -30px #000}
+#p-historia-midia .print img{border-radius:6px}
+@keyframes hm-glitch{0%,100%{transform:none}91%{transform:translateX(3px) skewX(-4deg);text-shadow:-3px 0 rgba(255,46,90,.8),3px 0 rgba(79,216,240,.9)}92%{transform:translateX(-2px);text-shadow:2px 0 rgba(255,46,90,.8),-2px 0 rgba(79,216,240,.9)}93%{transform:none;text-shadow:0 0 8px rgba(79,216,240,.9),0 0 26px rgba(79,216,240,.55)}}
+.sc[data-s="historia-midia"]{background:radial-gradient(70% 60% at 50% 40%,#0C1A1F,#030506 75%)}
+.sc-hm-head::before{content:"QUEM CONTROLA A NOTÍCIA CONTROLA O PAÍS";position:absolute;left:-4%;top:12%;width:140%;font:400 clamp(70px,11vw,170px)/.95 "Anton",Impact,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(79,216,240,.12);white-space:normal;transform:rotate(-4deg)}
+.sc-hm-bar{background:linear-gradient(180deg,transparent,rgba(79,216,240,.08) 45%,rgba(255,255,255,.05) 50%,transparent);height:18vh!important;inset:auto 0 auto 0!important;animation:hm-roll 9s linear infinite}
+@keyframes hm-roll{from{top:-20vh}to{top:110vh}}
+/* bloco: trailer, antes e depois da cor, timeline */
+.hm[hidden]{display:none}
+.hm{position:relative;margin-top:-56px;padding:clamp(22px,3.6vw,48px);border-radius:22px;background:#0A0E10;color:#D9E4E7;box-shadow:inset 0 0 0 1px rgba(79,216,240,.14),0 40px 80px -40px rgba(0,0,0,.8);overflow:hidden;isolation:isolate}
+.hm::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+.hm__eye{display:inline-flex;align-items:center;gap:10px;color:#4FD8F0}
+.hm__rec{width:10px;height:10px;border-radius:50%;background:#FF2E5A;box-shadow:0 0 10px #FF2E5A;animation:cv-blink 1.4s steps(1) infinite}
+.hm__h{font:400 clamp(28px,3.6vw,50px)/1 "Anton",Impact,sans-serif;text-transform:uppercase;margin:10px 0 22px;color:#E9FBFF;letter-spacing:.01em}
+.hm__tv{position:relative;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(79,216,240,.3),0 0 60px -10px rgba(79,216,240,.3)}
+.hm__tv video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.hm__go{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding-bottom:7%;border:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65));color:#E9FBFF;cursor:pointer;font:500 14px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.hm__go b{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:rgba(5,7,8,.6);box-shadow:0 0 0 2px #4FD8F0,0 0 30px rgba(79,216,240,.6);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.hm__go:hover b,.hm__go:focus-visible b{transform:scale(1.1)}
+.hm__cor{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:clamp(30px,4vw,54px)}
+.hm__h4{font:400 clamp(24px,2.6vw,34px)/1 "Anton",Impact,sans-serif;text-transform:uppercase;color:#E9FBFF;margin:0 0 10px}
+.hm__cor p{margin:0 0 18px;color:#9FB3BA;font-size:15px}
+.hm__who{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hm__who button{position:relative;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:4/3;box-shadow:0 0 0 1px rgba(255,255,255,.12);transition:box-shadow .2s,transform .2s}
+.hm__who button img{width:100%;height:100%;object-fit:cover;display:block;opacity:.6;transition:opacity .2s}
+.hm__who button:hover img,.hm__who button[aria-pressed="true"] img{opacity:1}
+.hm__who button[aria-pressed="true"]{box-shadow:0 0 0 2px #4FD8F0,0 0 18px rgba(79,216,240,.5)}
+.hm__who button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hm__ba{--x:50%;position:relative;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9;touch-action:pan-y;user-select:none;box-shadow:0 0 0 1px rgba(79,216,240,.3)}
+.hm__ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.hm__d{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.hm__line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#4FD8F0;box-shadow:0 0 12px #4FD8F0;pointer-events:none}
+.hm__line::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:8px 10px;border-radius:999px;background:#050708;color:#4FD8F0;font-size:11px;letter-spacing:2px;white-space:nowrap;box-shadow:0 0 0 2px #4FD8F0}
+.hm__lbl{position:absolute;top:12px;padding:5px 9px;border-radius:4px;background:rgba(5,7,8,.75);color:#E9FBFF;pointer-events:none}
+.hm__lbl--a{left:12px}.hm__lbl--d{right:12px;color:#4FD8F0}
+.hm__ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.hm__ba:has(input:focus-visible){outline:2px solid #fff;outline-offset:3px}
+.hm__name{margin-top:10px;color:#9FB3BA}
+.hm__name b{color:#E9FBFF;font-weight:500}
+.hm__tl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:clamp(30px,4vw,54px)}
+.hm__tl figure{margin:0;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.hm__tl img{display:block;width:100%;height:auto}
+.hm__tl p{margin:0;color:#9FB3BA;font-size:15px}
+.hm__tick{display:flex;margin:clamp(28px,4vw,48px) calc(-1*clamp(22px,3.6vw,48px)) calc(-1*clamp(22px,3.6vw,48px));background:#4FD8F0;color:#050708;overflow:hidden;white-space:nowrap}
+.hm__tick b{flex:none;padding:10px 16px;background:#FF2E5A;color:#fff;font:400 15px "Anton",Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;position:relative;z-index:1}
+.hm__tk{display:flex;flex:none;animation:hm-tick 45s linear infinite}
+.hm__tk span{flex:none;padding:10px 0;font:400 15px "Anton",Impact,sans-serif;letter-spacing:.08em}
+@keyframes hm-tick{to{transform:translateX(-50%)}}
+@media (max-width:900px){.hm{margin-top:-40px}.hm__cor,.hm__tl{grid-template-columns:1fr}.hm__cor-copy{order:2}.hm__who{grid-template-columns:repeat(5,1fr)}.hm__go b{width:58px;height:58px;font-size:20px}}
+@media (prefers-reduced-motion:reduce){#p-historia-midia .p-text h3,#p-historia-midia .p-text h3::after,.hm__rec,.sc-hm-bar{animation:none}.hm__tk{animation:none}.hm__tk span{white-space:normal;flex:1 1 auto;padding-left:14px}.hm__tk span+span{display:none}.hm__tick{white-space:normal}}
+
 /* cenários de fundo */
 .sc[data-s="sonhos-roubados"]{background:radial-gradient(120% 80% at 50% 0%,#17463A,#0A1F1A 70%)}
 .sc-moon{background:radial-gradient(circle at 72% 22%,rgba(246,236,150,.85) 0,rgba(246,236,150,.55) 7vmin,rgba(246,236,150,.12) 16vmin,transparent 26vmin)}
@@ -1686,6 +1743,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 <!-- ============ PROJETOS ============ -->
 <section class="paper section" id="projetos" aria-labelledby="proj-t" style="padding-top:24px">
   <div class="scene" id="scene" aria-hidden="true"><div class="scene__fix">
+    <div class="sc" data-s="historia-midia"><i class="sc-hm-head"></i><i class="sc-scan"></i><i class="sc-hm-bar"></i></div>
     <div class="sc" data-s="cidade-errante"><i class="sc-brick"></i></div>
     <div class="sc" data-s="as-margens"><i class="sc-stain"></i><i class="sc-water"></i></div>
     <div class="sc" data-s="serta"><i class="sc-bubbles"></i><i class="sc-shine"></i></div>
@@ -1732,6 +1790,41 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
           </div>
         </div>
         <div class="am__water" aria-hidden="true"></div>
+      </div>
+    </template>
+    <template id="hm-tpl">
+      <div class="hm" id="hm-block" aria-labelledby="hm-t">
+        <span class="mono hm__eye"><i class="hm__rec" aria-hidden="true"></i>No ar · trailer oficial</span>
+        <h3 class="hm__h" id="hm-t">Um século de imprensa em 2 minutos</h3>
+        <div class="hm__tv">
+          <video id="hm-video" src="historia-midia/trailer.mp4" poster="historia-midia/titulo.jpg" preload="none" playsinline aria-label="Trailer de Uma História da Mídia"></video>
+          <button type="button" class="hm__go" id="hm-go"><b aria-hidden="true">▶</b>Assistir o trailer · 2:24</button>
+        </div>
+        <div class="hm__cor">
+          <div class="hm__cor-copy">
+            <h4 class="hm__h4">Antes e depois da cor</h4>
+            <p>Arraste a linha. À esquerda, o material como chegou da câmera; à direita, a cor final do filme. Toque num entrevistado para trocar a cena.</p>
+            <div class="hm__who" id="hm-who" role="group" aria-label="Escolher cena"></div>
+          </div>
+          <div>
+            <div class="hm__ba" id="hm-ba">
+              <img id="hm-a" src="historia-midia/c1-antes.jpg" alt="" width="1280" height="720" loading="lazy">
+              <div class="hm__d"><img id="hm-d" src="historia-midia/c1-depois.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+              <span class="mono hm__lbl hm__lbl--a" aria-hidden="true">Antes</span><span class="mono hm__lbl hm__lbl--d" aria-hidden="true">Depois</span>
+              <i class="hm__line" aria-hidden="true"></i>
+              <input type="range" id="hm-x" min="0" max="100" value="50" aria-label="Comparar antes e depois da cor">
+            </div>
+            <p class="mono hm__name" id="hm-name" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="hm__tl">
+          <figure><img src="historia-midia/timeline.jpg" alt="Sequência do trailer aberta no Adobe Premiere, com 18 trilhas de vídeo e 15 de áudio" width="1400" height="721" loading="lazy"></figure>
+          <div>
+            <h4 class="hm__h4">Na timeline</h4>
+            <p>O trailer foi montado no Premiere: arquivo de TV, capas de jornal, protestos e as entrevistas, costurados em 18 trilhas de vídeo e 15 de áudio.</p>
+          </div>
+        </div>
+        <div class="hm__tick"><b>Entrevistados</b><span class="hm__tk"><span>LUÍS NASSIF · EUGÊNIO BUCCI · CAIO TULIO COSTA · CHRISTIAN DUNKER · LILIAN TAHAN · BOB FERNANDES · ROSANE BORGES · SÉRGIO DÁVILA · HELENA CHAGAS · FABÍOLA CIDRAL ·&nbsp;</span><span aria-hidden="true">LUÍS NASSIF · EUGÊNIO BUCCI · CAIO TULIO COSTA · CHRISTIAN DUNKER · LILIAN TAHAN · BOB FERNANDES · ROSANE BORGES · SÉRGIO DÁVILA · HELENA CHAGAS · FABÍOLA CIDRAL ·&nbsp;</span></span></div>
       </div>
     </template>
     <template id="lp-tpl">
@@ -2060,7 +2153,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
         <h2 class="cut" id="il-t" data-cut>Ilustrações</h2>
       </div>
       <div class="il-text">
-        <p>Fora do set, eu desenho. Personagens de olhar torto, letras de graffiti que parecem bexiga prestes a estourar e stickers cheios de cor. Acompanhe os desenhos novos no Instagram <a href="https://www.instagram.com/loopim._/" target="_blank" rel="noopener"><strong>@loopim._</strong></a>.</p>
+        <p>Fora do set, eu desenho. Ilustração em estilo cartoon, letras de graffiti que parecem bexiga prestes a estourar e stickers cheios de cor. Acompanhe os desenhos novos no Instagram <a href="https://www.instagram.com/loopim._/" target="_blank" rel="noopener"><strong>@loopim._</strong></a>.</p>
         <p>Cada peça nasce no traço e ganha textura, brilho e movimento na tela. Passe o mouse para ver de perto, ou abra o <strong>Modo 3D</strong> e gire o adesivo na mão.</p>
       </div>
     </div>
@@ -2548,6 +2641,11 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 
   /* ---------- dados dos projetos (do Portfólio Criativo 2026) ---------- */
   const P = [
+    {id:'historia-midia', title:'Uma História da Mídia', meta:'Documentário · Luís Nassif · Olhar Imaginário',
+     text:'Documentário de Luís Nassif sobre um século de imprensa brasileira e sobre quem controla a notícia no país, com jornalistas, professores e pesquisadores. Fiz a cor do filme e ajudei na montagem do trailer.',
+     roles:['Colorista','Assistente de montagem do trailer'], tags:['cor','montagem'],
+     img:'../historia-midia/titulo.jpg', w:1280, h:720, alt:'Título Uma História da Mídia, por Luís Nassif, em letras azuis brilhantes com linhas de TV',
+     extra:{img:'../historia-midia/c4-depois.jpg', alt:'O jornalista Caio Tulio Costa em entrevista, com a cor final do filme'}},
     {id:'cidade-errante', title:'Cidade Errante', meta:'Noite de Kino · filme em 24 horas',
      text:'Filme produzido para a Noite de Kino, projeto em que o filme precisa ser feito em 24 horas.',
      roles:['Colorista','Assistente de montagem','Designer da capa'], tags:['cor','montagem','design'],
@@ -2617,7 +2715,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     list.appendChild(art);
   });
   /* bloco de fotos do evento logo após o projeto Toni Venturi */
-  (function(){ [['lp-tpl','p-lowparking'],['ce-tpl','p-cidade-errante'],['am-tpl','p-as-margens'],['cv-tpl','p-cidade-vertical'],['tv-tpl','p-toni-venturi'],['em-tpl','p-existe-moda']].forEach(([t,a])=>{ const tpl=document.getElementById(t), after=document.getElementById(a); if(tpl&&after){ after.after(tpl.content.cloneNode(true)); after.classList.add('has-block'); } }); })();
+  (function(){ [['hm-tpl','p-historia-midia'],['lp-tpl','p-lowparking'],['ce-tpl','p-cidade-errante'],['am-tpl','p-as-margens'],['cv-tpl','p-cidade-vertical'],['tv-tpl','p-toni-venturi'],['em-tpl','p-existe-moda']].forEach(([t,a])=>{ const tpl=document.getElementById(t), after=document.getElementById(a); if(tpl&&after){ after.after(tpl.content.cloneNode(true)); after.classList.add('has-block'); } }); })();
 
   /* ---------- letras recortadas ---------- */
   let seed = 7;
@@ -2649,7 +2747,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
       a.hidden=!show; if(show) n++;
     });
     empty.hidden = n>0;
-    [['lp-block','p-lowparking'],['ce-block','p-cidade-errante'],['am-block','p-as-margens'],['cv-block','p-cidade-vertical'],['tv-event','p-toni-venturi'],['em-block','p-existe-moda']].forEach(([b,p])=>{ const be=document.getElementById(b), pe=document.getElementById(p); if(be&&pe) be.hidden=pe.hidden; });
+    [['hm-block','p-historia-midia'],['lp-block','p-lowparking'],['ce-block','p-cidade-errante'],['am-block','p-as-margens'],['cv-block','p-cidade-vertical'],['tv-event','p-toni-venturi'],['em-block','p-existe-moda']].forEach(([b,p])=>{ const be=document.getElementById(b), pe=document.getElementById(p); if(be&&pe) be.hidden=pe.hidden; });
   }));
 
   /* ---------- réguas da mesa de corte ---------- */
@@ -3117,6 +3215,43 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     pick();
   })();
 
+  /* ---------- Uma História da Mídia: trailer e antes/depois da cor ---------- */
+  (function(){
+    const v=document.getElementById('hm-video'), go=document.getElementById('hm-go');
+    if(v&&go){
+      go.addEventListener('click',()=>{ v.controls=true; go.hidden=true; v.play().catch(()=>{}); v.focus(); try{ if(window.clarity) window.clarity('event','historia_midia_trailer'); }catch(e){} });
+      new IntersectionObserver(es=>{ if(!es[0].isIntersecting&&!v.paused) v.pause(); }).observe(v);
+    }
+    const ba=document.getElementById('hm-ba'), x=document.getElementById('hm-x'), who=document.getElementById('hm-who');
+    if(!ba||!x||!who) return;
+    /* [nome, função] — c1..c9 em historia-midia/ (antes = câmera, depois = cor final) */
+    const S=[['Luís Nassif','Jornalista e diretor'],['Sérgio Dávila','Jornalista'],['Luís Nassif','Jornalista e diretor'],['Caio Tulio Costa','Jornalista'],['Christian Dunker','Psicanalista'],['Bob Fernandes','Jornalista'],['Rosane Borges','Jornalista e professora'],['Eugênio Bucci','Jornalista e professor da ECA-USP'],['Lilian Tahan','Diretora executiva do Metrópoles']];
+    const a=document.getElementById('hm-a'), d=document.getElementById('hm-d'), nm=document.getElementById('hm-name');
+    const set=n=>ba.style.setProperty('--x',n+'%');
+    let touched=false;
+    x.addEventListener('input',()=>{ touched=true; set(x.value); });
+    x.addEventListener('pointerdown',()=>touched=true);
+    function pick(i){
+      const [n,f]=S[i], k='historia-midia/c'+(i+1);
+      a.src=k+'-antes.jpg'; d.src=k+'-depois.jpg';
+      a.alt=n+' antes da correção de cor'; d.alt=n+' com a cor final do filme';
+      nm.innerHTML='<b>'+n+'</b> · <span>'+f+'</span>';
+      who.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
+    }
+    S.forEach(([n],i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Ver '+n+' antes e depois'); b.innerHTML='<img src="historia-midia/t'+(i+1)+'.jpg" alt="" loading="lazy">'; b.addEventListener('click',()=>pick(i)); who.appendChild(b); });
+    pick(0);
+    /* ao entrar na tela, a linha varre a imagem uma vez para mostrar a diferença */
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const io=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; io.disconnect();
+        const t0=performance.now(), keys=[[0,50],[700,88],[1500,12],[2300,50]];
+        (function step(t){ if(touched) return; const e=t-t0; let i=0; while(i<keys.length-2&&e>keys[i+1][0]) i++;
+          const [ta,va]=keys[i],[tb,vb]=keys[i+1], p=Math.min(1,Math.max(0,(e-ta)/(tb-ta))), s=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2, val=va+(vb-va)*s;
+          set(val.toFixed(1)); x.value=Math.round(val); if(e<keys[keys.length-1][0]) requestAnimationFrame(step); })(t0);
+      },{threshold:.6});
+      io.observe(ba);
+    }
+  })();
+
   /* ---------- Identidade por projeto: água de Às Margens, bolhas da Serta ---------- */
   (function(){
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3568,8 +3703,8 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 (function(){
   const btn=document.getElementById("mnav-btn"), nav=document.getElementById("mnav"), hero=document.getElementById("topo"), label=btn.querySelector("span");
   function set(open){ btn.setAttribute("aria-expanded",open); nav.classList.toggle("open",open); document.documentElement.classList.toggle("mnav-lock",open);
-    if(open){ nav.hidden=false; label.textContent=document.documentElement.lang==="en"?"Close":"Fechar"; setTimeout(()=>nav.querySelector("a").focus({preventScroll:true}),300); }
-    else { label.textContent=document.documentElement.lang==="en"?"Menu":"Menu"; setTimeout(()=>{ if(!nav.classList.contains("open")) nav.hidden=true; },550); } }
+    if(open){ nav.hidden=false; label.textContent=({en:"Close",es:"Cerrar"})[document.documentElement.lang]||"Fechar"; setTimeout(()=>nav.querySelector("a").focus({preventScroll:true}),300); }
+    else { label.textContent=document.documentElement.lang==="es"?"Menú":"Menu"; setTimeout(()=>{ if(!nav.classList.contains("open")) nav.hidden=true; },550); } }
   btn.addEventListener("click",()=>set(btn.getAttribute("aria-expanded")!=="true"));
   nav.addEventListener("click",e=>{ const a=e.target.closest("a[href^=\"#\"]"); if(!a) return; e.preventDefault(); set(false); const t=document.querySelector(a.getAttribute("href")); if(t) setTimeout(()=>t.scrollIntoView({behavior:"smooth"}),120); });
   addEventListener("keydown",e=>{ if(e.key==="Escape"&&btn.getAttribute("aria-expanded")==="true"){ set(false); btn.focus(); } });

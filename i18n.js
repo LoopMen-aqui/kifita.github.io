@@ -1,5 +1,5 @@
-/* Tradução PT → EN do portfólio Kifita.
-   Para mudar um texto em inglês, edite o valor à direita (depois dos dois-pontos). */
+/* Tradução PT → EN e PT → ES do portfólio Kifita.
+   Para mudar um texto, edite o valor à direita (depois dos dois-pontos) no dicionário EN ou ES. */
 (function(){
   const EN = {
     /* menu e abertura */
@@ -140,7 +140,7 @@
     'Dia 1':'Day 1','Dia 2':'Day 2',
     /* Ilustrações */
     'Ilustração digital':'Digital illustration','cartoon, graffiti e sticker':'cartoon, graffiti and stickers',
-    'Fora do set, eu desenho. Personagens de olhar torto, letras de graffiti que parecem bexiga prestes a estourar e stickers cheios de cor. Acompanhe os desenhos novos no Instagram':'Off set, I draw. Side-eyed characters, graffiti letters that look like balloons about to pop and stickers full of color. Follow new drawings on Instagram',
+    'Fora do set, eu desenho. Ilustração em estilo cartoon, letras de graffiti que parecem bexiga prestes a estourar e stickers cheios de cor. Acompanhe os desenhos novos no Instagram':'Off set, I draw. Cartoon-style illustration, graffiti letters that look like balloons about to pop and stickers full of color. Follow new drawings on Instagram',
     'Cada peça nasce no traço e ganha textura, brilho e movimento na tela. Passe o mouse para ver de perto, ou abra o':'Every piece starts as a line and gains texture, shine and motion on screen. Hover to look closer, or open',
     'Modo 3D':'3D Mode','e gire o adesivo na mão.':'and spin the sticker in your hand.',
     'Modo de visualização':'View mode','Galeria':'Gallery','Ver em 3D':'View in 3D',
@@ -430,9 +430,440 @@
     'Adesivo LM Cromado':'LM Chrome sticker','Adesivo Óculos Vermelhos':'Red Glasses sticker',
     'Ilustrador, audiovisual, graffiti, câmera, cor, montagem, lettering e sticker':'Illustrator, audiovisual, graffiti, camera, color, editing, lettering and sticker',
     /* títulos recortados */
-    'Opa, me chamo João Vítor':"Hey, I'm João Vítor"
+    'Opa, me chamo João Vítor':"Hey, I'm João Vítor",
+    /* uma história da mídia */
+    'Documentário de Luís Nassif sobre um século de imprensa brasileira e sobre quem controla a notícia no país, com jornalistas, professores e pesquisadores. Fiz a cor do filme e ajudei na montagem do trailer.':"Luís Nassif's documentary about a century of the Brazilian press and who controls the news in the country, with journalists, professors and researchers. I color graded the film and helped edit the trailer.",
+    'Assistente de montagem do trailer':'Trailer assistant editor',
+    'Título Uma História da Mídia, por Luís Nassif, em letras azuis brilhantes com linhas de TV':'The title Uma História da Mídia, by Luís Nassif, in glowing blue letters with TV scan lines',
+    'O jornalista Caio Tulio Costa em entrevista, com a cor final do filme':'Journalist Caio Tulio Costa in an interview, with the final color of the film',
+    'No ar':'On air','trailer oficial':'official trailer','Um século de imprensa em 2 minutos':'A century of the press in 2 minutes',
+    'Trailer de Uma História da Mídia':'Uma História da Mídia trailer','Assistir o trailer':'Watch the trailer',
+    'Antes e depois da cor':'Color: before and after',
+    'Arraste a linha. À esquerda, o material como chegou da câmera; à direita, a cor final do filme. Toque num entrevistado para trocar a cena.':'Drag the line. On the left, the footage as it came out of the camera; on the right, the final color of the film. Tap an interviewee to switch scenes.',
+    'Escolher cena':'Choose a scene','Antes':'Before','Depois':'After','Comparar antes e depois da cor':'Compare the color before and after',
+    'Sequência do trailer aberta no Adobe Premiere, com 18 trilhas de vídeo e 15 de áudio':'The trailer sequence open in Adobe Premiere, with 18 video tracks and 15 audio tracks',
+    'Na timeline':'On the timeline',
+    'O trailer foi montado no Premiere: arquivo de TV, capas de jornal, protestos e as entrevistas, costurados em 18 trilhas de vídeo e 15 de áudio.':'The trailer was edited in Premiere: TV archive, newspaper front pages, protests and the interviews, stitched together across 18 video tracks and 15 audio tracks.',
+    'Entrevistados':'Interviewees','Jornalista':'Journalist','Jornalista e diretor':'Journalist and director','Psicanalista':'Psychoanalyst',
+    'Jornalista e professora':'Journalist and professor','Jornalista e professor da ECA-USP':'Journalist and professor at ECA-USP','Diretora executiva do Metrópoles':'Executive director of Metrópoles'
   };
-  const MONTHS={jan:'Jan',fev:'Feb',mar:'Mar',abr:'Apr',mai:'May',jun:'Jun',jul:'Jul',ago:'Aug',set:'Sep',out:'Oct',nov:'Nov',dez:'Dec'};
+
+  /* Tradução PT → ES (espanhol). Se faltar uma frase aqui, ela aparece em português. */
+  const ES = {
+    'Projetos':'Proyectos','Ilustrações':'Ilustraciones','Sobre':'Sobre mí','Experiência':'Experiencia','Contato':'Contacto','Seções':'Secciones',
+    'Clique no avatar':'Haz clic en el avatar','Óculos na testa':'Gafas arriba',
+    'Avatar do João Vitor. Clique para tirar os óculos.':'Avatar de João Vitor. Haz clic para quitarle las gafas.',
+    'Avatar do João Vitor sem óculos. Clique para colocar os óculos.':'Avatar de João Vitor sin gafas. Haz clic para ponérselas.',
+    'Pós-produção':'Posproducción','Operação de câmera':'Operación de cámara','Fotografia':'Fotografía','Ilustração cartoon':'Ilustración cartoon',
+    'Extremo sul de São Paulo':'Extremo sur de São Paulo',
+    'Arraste para girar':'Arrastra para girar','clique numa imagem':'haz clic en una imagen',
+    'Sala de projeção':'Sala de proyección','Portfólio 2026':'Portafolio 2026',
+    'Cor, corte e câmera para histórias':'Color, corte y cámara para historias','da quebrada':'del barrio','à tela grande.':'a la pantalla grande.',
+    'Filmes, documentário, videoclipe e still. Trabalho na pós-produção e no set, do primeiro take à capa do projeto.':'Películas, documental, videoclip y still. Trabajo en posproducción y en el set, desde la primera toma hasta la portada del proyecto.',
+    'Ver projetos':'Ver proyectos','projetos no portfólio':'proyectos en el portafolio','Audiovisual KondZilla':'Audiovisual KondZilla','filme na Noite de Kino':'película en la Noite de Kino',
+    'João Vitor de boné vermelho e óculos escuros, sentado na plateia de uma sessão de cinema':'João Vitor con gorra roja y gafas de sol, sentado en la platea de una función de cine',
+    'Sou profissional de audiovisual do extremo sul de São Paulo, com atuação em pós-produção, operação de câmera e fotografia.':'Soy profesional del audiovisual del extremo sur de São Paulo y trabajo en posproducción, operación de cámara y fotografía.',
+    'Me formei em Pós-produção pelo Instituto Criar e em Fotografia pela Casa Locomotiva, concluí o curso de Audiovisual do Instituto KondZilla e hoje curso a graduação em Fotografia na UNIASSELVI. Já atuei como freelancer na RapBox e, em 2026, trabalhei na produtora Olhar Imaginário como colorista, assistente de montagem, montador e assistente de fotografia.':'Me formé en Posproducción en el Instituto Criar y en Fotografía en la Casa Locomotiva, terminé el curso de Audiovisual del Instituto KondZilla y hoy estudio la carrera de Fotografía en UNIASSELVI. Trabajé como freelancer en RapBox y, en 2026, en la productora Olhar Imaginário como colorista, asistente de edición, editor y asistente de fotografía.',
+    'Cursando · desde 2026':'En curso · desde 2026','Graduação em Fotografia':'Carrera de Fotografía','UNIASSELVI · a distância':'UNIASSELVI · a distancia',
+    'Base':'Base','Assinatura':'Firma',
+    'Filtrar projetos por função':'Filtrar proyectos por función','Todos':'Todos','Cor':'Color','Montagem':'Edición','Câmera':'Cámara','Animação / IA':'Animación / IA',
+    'Nenhum projeto com essa função.':'Ningún proyecto con esa función.','Funções':'Funciones',
+    'filme em 24 horas':'película en 24 horas',
+    'Filme produzido para a Noite de Kino, projeto em que o filme precisa ser feito em 24 horas.':'Película producida para la Noite de Kino, un proyecto en el que cada película se hace en 24 horas.',
+    'Colorista':'Colorista','Assistente de montagem':'Asistente de edición','Designer da capa':'Diseñador de la portada',
+    'Capa de Cidade Errante: rosto com pintura facial e o título em letras de tijolo':'Portada de Cidade Errante: un rostro con pintura facial y el título en letras de ladrillo',
+    'emergência climática':'emergencia climática',
+    'Filme realizado durante a formação no Instituto KondZilla. Retrata São Miguel Paulista, bairro da zona leste de São Paulo que sofre com enchentes e alagamentos, onde as casas têm comportas para se proteger da água.':'Película realizada durante la formación en el Instituto KondZilla. Retrata São Miguel Paulista, un barrio del este de São Paulo que sufre inundaciones, donde las casas tienen compuertas para protegerse del agua.',
+    'Operador de câmera':'Operador de cámara','Montador':'Editor',
+    'Cartaz de Às Margens: jovem sentada numa escadaria de viela':'Póster de Às Margens: una joven sentada en la escalera de un callejón',
+    'Cervejaria de Sertãozinho':'Cervecería de Sertãozinho','Cerveja Serta':'Cerveza Serta',
+    'Imagens da cervejaria de Sertãozinho, que possui seu próprio laboratório de produção de cerveja.':'Imágenes de la cervecería de Sertãozinho, que tiene su propio laboratorio de producción de cerveza.',
+    'Assistente de fotografia':'Asistente de fotografía',
+    'Garrafa e embalagem da cerveja Serta em fundo verde':'Botella y empaque de la cerveza Serta sobre fondo verde',
+    'Bastidor da sessão de fotos no laboratório da cervejaria':'Detrás de cámaras de la sesión de fotos en el laboratorio de la cervecería',
+    'mostra de cinema':'muestra de cine','Mostra Toni Venturi':'Muestra Toni Venturi',
+    'A Mostra de Cinema de Toni Venturi foi realizada na Olhar Imaginário. O projeto também contou com animação feita com inteligência artificial. No evento, fiquei do outro lado da lente: fotografei o público, os convidados e a equipe, e tratei todas as imagens.':'La Muestra de Cine de Toni Venturi se realizó en Olhar Imaginário. El proyecto también tuvo animación hecha con inteligencia artificial. En el evento me pasé al otro lado del lente: fotografié al público, a los invitados y al equipo, y edité todas las imágenes.',
+    'Fotografia do evento':'Fotografía del evento','Tratamento de imagem':'Retoque de imagen',
+    'Cartaz laranja da Mostra de Cinema Toni Venturi':'Póster naranja de la Muestra de Cine Toni Venturi',
+    'Bastidor de gravação em uma sala com escada e plantas':'Detrás de cámaras de un rodaje en una sala con escalera y plantas',
+    'fotografia do evento':'fotografía del evento','Do outro lado da lente':'Del otro lado del lente',
+    'Entre uma sessão e outra, a mostra virou set. Fotografei quem passou pela parede de cartazes laranja e pela exposição em preto e branco: público, convidados, equipe, abraços e sacolas da Mostra no ombro. Depois, tratei uma a uma.':'Entre una función y otra, la muestra se volvió un set. Fotografié a quien pasó por la pared de pósters naranjas y por la exposición en blanco y negro: público, invitados, equipo, abrazos y bolsas de la Muestra al hombro. Después, las edité una por una.',
+    'Como ver as fotos':'Cómo ver las fotos','Câmera 3D':'Cámara 3D','Folha de contato':'Hoja de contactos',
+    'Câmera em 3D. Arraste para girar, espaço para disparar.':'Cámara en 3D. Arrastra para girar, espacio para disparar.',
+    'Gire a câmera, aperte o disparador e veja a foto sair no visor de trás. Cada disparo revela um quadro do evento.':'Gira la cámara, aprieta el disparador y mira la foto en la pantalla trasera. Cada disparo revela un cuadro del evento.',
+    'Disparar: próxima foto':'Disparar: siguiente foto','← Voltar':'← Volver','Olhar pelo visor':'Mirar por el visor','Virar câmera':'Girar cámara',
+    'Últimas fotos disparadas':'Últimas fotos disparadas','Visor da câmera':'Visor de la cámara','Fechar visor':'Cerrar visor',
+    'Duas pessoas abraçadas diante da exposição em preto e branco':'Dos personas abrazadas frente a la exposición en blanco y negro',
+    'Convidado sorri diante da parede de cartazes laranja':'Invitado sonríe frente a la pared de pósters naranjas',
+    'Convidado faz joinha diante dos cartazes da Mostra':'Invitado con el pulgar arriba frente a los pósters de la Muestra',
+    'Três convidadas diante dos cartazes laranja':'Tres invitadas frente a los pósters naranjas',
+    'Convidado conversa diante dos cartazes da Mostra':'Invitado conversa frente a los pósters de la Muestra',
+    'Convidada segura a sacola da Mostra':'Invitada sostiene la bolsa de la Muestra',
+    'Público circula pelo espaço da exposição':'El público recorre el espacio de la exposición',
+    'Entrega das sacolas da Mostra ao público':'Entrega de las bolsas de la Muestra al público',
+    'Grupo segura o catálogo e as sacolas da Mostra':'Grupo con el catálogo y las bolsas de la Muestra',
+    'Três convidadas diante da exposição de fotos':'Tres invitadas frente a la exposición de fotos',
+    'Dois convidados abraçados no evento':'Dos invitados abrazados en el evento',
+    'Trio com catálogos diante de cartazes de filmes':'Trío con catálogos frente a pósters de películas',
+    'Casal abraçado sorri para a câmera':'Pareja abrazada sonríe a la cámara',
+    'Duas convidadas diante da exposição':'Dos invitadas frente a la exposición',
+    'Dois convidados lado a lado no evento':'Dos invitados lado a lado en el evento',
+    'Dupla sorri sob a luz vermelha':'Dúo sonríe bajo la luz roja',
+    'Casal no meio do público':'Pareja en medio del público',
+    'Grupo grande diante dos cartazes laranja':'Grupo grande frente a los pósters naranjas',
+    'Grupo de jovens com as sacolas da Mostra':'Grupo de jóvenes con las bolsas de la Muestra',
+    'Duas convidadas brindam diante da exposição':'Dos invitadas brindan frente a la exposición',
+    'Documentário':'Documental',
+    'Documentário sobre moda com artistas periféricos da região de São Paulo, realizado no ModaLab+ com o Instituto Ecotece. Além de fotografar e operar a câmera, criei a identidade do projeto: o logo grafitado, a capa do documentário e a thumb.':'Documental sobre moda con artistas de las periferias de São Paulo, realizado en ModaLab+ con el Instituto Ecotece. Además de fotografiar y operar la cámara, creé la identidad del proyecto: el logo grafiteado, la portada del documental y la miniatura.',
+    'Colorização':'Colorización','Motion com IA':'Motion con IA','Identidade visual':'Identidad visual','Capa do documentário':'Portada del documental',
+    'Capa do documentário Existe Moda em SP, com retrato em preto e branco recortado em faixas':'Portada del documental Existe Moda em SP, con un retrato en blanco y negro recortado en franjas',
+    'foto, câmera e identidade':'foto, cámara e identidad','Moda que nasce na rua':'Moda que nace en la calle',
+    'Jeans desfiado colado na parede de cartazes da Virada Cultural, touca de crochê no rooftop, dente de ouro pintado na pelúcia. Fotografei e filmei artistas que fazem moda com o que a cidade dá, e dei ao projeto a cara dele: logo, capa e thumb.':'Jeans deshilachado contra la pared de pósters de la Virada Cultural, gorro de crochet en la azotea, diente de oro pintado en el peluche. Fotografié y filmé a artistas que hacen moda con lo que da la ciudad, y le di al proyecto su cara: logo, portada y miniatura.',
+    'Como ver o projeto':'Cómo ver el proyecto','Arara 3D':'Perchero 3D','Doc e capas':'Doc y portadas',
+    'Arara de fotos. Arraste para os lados ou use as setas; Enter amplia a foto da frente.':'Perchero de fotos. Arrastra hacia los lados o usa las flechas; Enter amplía la foto del frente.',
+    'Retrato':'Retrato','Detalhe':'Detalle','Peça':'Pieza','Bastidor':'Detrás de cámaras',
+    'Centro de SP':'Centro de SP','Costura à mão':'Costura a mano','Pelúcia pintada':'Peluche pintado','Jeans desfiado':'Jeans deshilachado',
+    'Ilhós vermelho':'Ojales rojos','Parede de cartazes':'Pared de pósters','Contra-plongée':'Contrapicado',
+    'Arraste a arara':'Arrastra el perchero','clique na peça da frente para ampliar':'haz clic en la pieza del frente para ampliar',
+    'Prévia do corte':'Avance del corte','36 s sem áudio':'36 s sin audio','captação e cor':'rodaje y color',
+    'Pausar prévia':'Pausar avance','Tocar prévia':'Reproducir avance',
+    'Retrato de perfil em preto e branco de artista tatuado':'Retrato de perfil en blanco y negro de un artista tatuado',
+    'Dupla de jeans desfiado diante dos cartazes da Virada Cultural CCSP':'Dúo con jeans deshilachado frente a los pósters de la Virada Cultural CCSP',
+    'Artista olha o celular, mão tatuada e costura aparente na manga':'Artista mira el celular, mano tatuada y costura a la vista en la manga',
+    'Peça de pelúcia verde com rosto pintado de dentes dourados':'Pieza de peluche verde con un rostro pintado de dientes dorados',
+    'Dupla em jeans desconstruído vista de baixo':'Dúo con jeans deconstruido visto desde abajo',
+    'Entrevista no rooftop com artista de touca de crochê':'Entrevista en la azotea con un artista de gorro de crochet',
+    'Perfil de artista de capuz preto com ilhoses vermelhos':'Perfil de un artista con capucha negra y ojales rojos',
+    'Dupla posa diante da parede de cartazes da Virada Cultural':'Dúo posa frente a la pared de pósters de la Virada Cultural',
+    'Dupla de jeans em contra-plongée':'Dúo de jeans en contrapicado',
+    'Capa do documentário: retrato em preto e branco recortado em faixas, com o título Existe Moda em SP':'Portada del documental: retrato en blanco y negro recortado en franjas, con el título Existe Moda em SP',
+    'Thumb SP Edition: dupla de jeans desfiado ao lado do título com ponto de interrogação vermelho':'Miniatura SP Edition: dúo de jeans deshilachado junto al título con un signo de interrogación rojo',
+    'Frame em preto e branco de Existe Moda em SP com artista tatuado':'Fotograma en blanco y negro de Existe Moda em SP con un artista tatuado',
+    'Logo grafitado de Existe Moda em SP?':'Logo grafiteado de Existe Moda em SP?',
+    'livro de Anne Almeida':'libro de Anne Almeida',
+    'Vídeo de pré-lançamento do livro homônimo da autora Anne Almeida, do Instituto KondZilla, construído a partir de poesias da própria obra.':'Video de prelanzamiento del libro homónimo de la autora Anne Almeida, del Instituto KondZilla, construido a partir de poemas de la propia obra.',
+    'Título Cidade, com janelas acesas dentro das letras':'El título Cidade, con ventanas encendidas dentro de las letras',
+    'Mulher de costas olhando uma multidão':'Mujer de espaldas mirando una multitud',
+    'Videoclipe':'Videoclip',
+    'Videoclipe da artista La Aura: color grading, cartaz de divulgação e uma animação para a cena dos créditos.':'Videoclip de la artista La Aura: color grading, póster de difusión y una animación para la escena de los créditos.',
+    'Cartaz de divulgação':'Póster de difusión','Animação dos créditos':'Animación de los créditos',
+    'La Aura de boina e gravata posando em frente a grafite neon roxo e laranja':'La Aura con boina y corbata posando frente a un grafiti neón morado y naranja',
+    'Foto ampliada':'Foto ampliada','Fechar':'Cerrar','Foto anterior':'Foto anterior','Próxima foto':'Foto siguiente',
+    '30 e 31 out 2025':'30 y 31 oct 2025',
+    'Um filme com nome de pesadelo de todo criador. Bloqueio Criativo acompanha uma artista que trava diante da própria obra: a ideia não vem, a página continua em branco. O set foi um quarto cheio de post-its, pôsteres, luz neon e uma caneca que jura estar':'Una película con nombre de pesadilla de todo creador. Bloqueio Criativo (Bloqueo creativo) sigue a una artista que se traba frente a su propia obra: la idea no llega, la página sigue en blanco. El set fue un cuarto lleno de post-its, pósters, luz neón y una taza que jura estar',
+    'Neste projeto, atuei como':'En este proyecto fui','fotógrafo de making of':'fotógrafo del making of','e fiz o':'e hice el','tratamento das imagens':'retoque de las imágenes',
+    ': em duas diárias, registrei a equipe, o elenco e os detalhes do set, do boom à claquete, nos intervalos e no meio dos takes.':': en dos jornadas registré al equipo, al elenco y los detalles del set, del boom a la claqueta, en las pausas y en medio de las tomas.',
+    'Fotografia de making of':'Fotografía de making of','diárias':'jornadas','fotos selecionadas':'fotos seleccionadas','primeiro clique, 30/10':'primer clic, 30/10',
+    'Filtrar fotos do making of':'Filtrar fotos del making of','Todas':'Todas','Dia 1 · 30/10':'Día 1 · 30/10','Dia 2 · 31/10':'Día 2 · 31/10',
+    'Equipe':'Equipo','Elenco':'Elenco','Detalhes':'Detalles','Todas as fotos':'Todas las fotos',
+    'Fotos do making of de Bloqueio Criativo. Use as setas do teclado para navegar e Enter para ampliar.':'Fotos del making of de Bloqueio Criativo. Usa las flechas del teclado para navegar y Enter para ampliar.',
+    'A caneca que dá o tom do set.':'La taza que marca el tono del set.',
+    'A mesma caneca, agora sob luz neon.':'La misma taza, ahora bajo luz neón.',
+    'Ajuste de foco antes do take.':'Ajuste de foco antes de la toma.',
+    'O monitor da câmera mostra o quadro.':'El monitor de la cámara muestra el cuadro.',
+    'Câmera no gimbal, mirando de volta.':'Cámara en el gimbal, apuntando de vuelta.',
+    'Joinha liberado entre um take e outro.':'Pulgar arriba entre una toma y otra.',
+    'Boom no alto para captar o som.':'Boom en alto para captar el sonido.',
+    'Equipe de som, de fone e sorriso.':'Equipo de sonido, con audífonos y sonrisa.',
+    'Concentração atrás do microfone.':'Concentración detrás del micrófono.',
+    'Olhar pra cima, claquete passando.':'Mirada hacia arriba, pasa la claqueta.',
+    'Claquete pronta para marcar a cena.':'Claqueta lista para marcar la escena.',
+    'Roteiro numa mão, claquete na outra.':'Guion en una mano, claqueta en la otra.',
+    'Entrada em cena com toalha e café.':'Entrada en escena con toalla y café.',
+    'Cena na cama, câmera bem perto.':'Escena en la cama, cámara muy cerca.',
+    'A atriz enquadrada por entre o set.':'La actriz encuadrada a través del set.',
+    'Perfil sob luz baixa.':'Perfil con poca luz.',
+    'Retrato no meio da diária.':'Retrato en medio de la jornada.',
+    'Sorriso na luz roxa do quarto.':'Sonrisa en la luz morada del cuarto.',
+    'Equipe inteira em volta da câmera.':'Todo el equipo alrededor de la cámara.',
+    'Case de equipamento: INST. CRIAR #01.':'Estuche de equipo: INST. CRIAR #01.',
+    'Dia 1':'Día 1','Dia 2':'Día 2',
+    'Ilustração digital':'Ilustración digital','cartoon, graffiti e sticker':'cartoon, graffiti y sticker',
+    'Fora do set, eu desenho. Ilustração em estilo cartoon, letras de graffiti que parecem bexiga prestes a estourar e stickers cheios de cor. Acompanhe os desenhos novos no Instagram':'Fuera del set, dibujo. Ilustración en estilo cartoon, letras de graffiti que parecen globos a punto de reventar y stickers llenos de color. Sigue los dibujos nuevos en Instagram',
+    'Cada peça nasce no traço e ganha textura, brilho e movimento na tela. Passe o mouse para ver de perto, ou abra o':'Cada pieza nace en el trazo y gana textura, brillo y movimiento en la pantalla. Pasa el mouse para verla de cerca, o abre el',
+    'Modo 3D':'Modo 3D','e gire o adesivo na mão.':'y gira el sticker en la mano.',
+    'Modo de visualização':'Modo de visualización','Galeria':'Galería','Ver em 3D':'Ver en 3D',
+    'Tridente':'Tridente','Personagem':'Personaje','Lettering · 3 paletas':'Lettering · 3 paletas','3 paletas':'3 paletas',
+    'LM Cromado':'LM Cromado','holográfico':'holográfico','Óculos Vermelhos':'Gafas Rojas','Trio, lettering em três paletas':'Trío, lettering en tres paletas',
+    'Paleta':'Paleta','Laranja':'Naranja','Verde':'Verde','Turquesa':'Turquesa',
+    'Girar sozinho':'Girar solo','Brilho holográfico':'Brillo holográfico','Endireitar':'Enderezar',
+    'setas do teclado também funcionam':'las flechas del teclado también funcionan',
+    'Ilustração em 3D. Arraste ou use as setas do teclado para girar.':'Ilustración en 3D. Arrastra o usa las flechas del teclado para girar.',
+    'Escolher ilustração':'Elegir ilustración',
+    'Áreas de atuação e competências':'Áreas de trabajo y competencias','Áreas de atuação':'Áreas de trabajo','Competências':'Competencias',
+    'Ilustração digital em estilo cartoon, criação de personagens e cenários':'Ilustración digital en estilo cartoon, creación de personajes y escenarios',
+    'Design e materiais visuais para projetos audiovisuais':'Diseño y materiales visuales para proyectos audiovisuales',
+    'Edição e montagem de vídeo':'Edición y montaje de video','Correção de cor e color grading':'Corrección de color y color grading',
+    'Animação com IA':'Animación con IA','Fotografia still e tratamento de imagem':'Fotografía still y retoque de imagen',
+    'Operação de câmera e iluminação':'Operación de cámara e iluminación',
+    'Narrativa visual, ritmo de edição e organização de material audiovisual':'Narrativa visual, ritmo de edición y organización de material audiovisual',
+    'Correção de cor, color grading e ajustes de luz':'Corrección de color, color grading y ajustes de luz',
+    'Criação de thumbnails, pôsteres e capas musicais':'Miniaturas, pósters y portadas musicales',
+    'Ilustração cartoon, desenho de personagens e cenários':'Ilustración cartoon, dibujo de personajes y escenarios',
+    'Experiência prática com câmera, iluminação e fotografia':'Experiencia práctica con cámara, iluminación y fotografía',
+    'Trabalho colaborativo, curiosidade e disposição para aprender':'Trabajo en equipo, curiosidad y ganas de aprender',
+    'Produtora de cinema e televisão fundada em 1996 por Toni Venturi. Fiz a correção de cor do filme do jornalista Luís Nassif, a assistência de captação em escolas dos Institutos Federais e a fotografia de "A Mostra de Cinema de Toni Venturi".':'Productora de cine y televisión fundada en 1996 por Toni Venturi. Hice la corrección de color de la película del periodista Luís Nassif, la asistencia de rodaje en escuelas de los Institutos Federales y la fotografía de "A Mostra de Cinema de Toni Venturi".',
+    'Produção de videoclipes animados para o público infantil: montagem, motion design, criação de thumbnails e capas de músicas. Também acompanhei e monitorei o canal do YouTube onde os vídeos eram publicados.':'Producción de videoclips animados para el público infantil: edición, motion design, miniaturas y portadas de canciones. También seguí y monitoreé el canal de YouTube donde se publicaban los videos.',
+    'Formação':'Formación',
+    'Carga horária: aula inaugural 4 horas, oficina de projeto de vida 4 horas, produção de vídeo 168 horas, formatura e celebração 4 horas':'Carga horaria: clase inaugural 4 horas, taller de proyecto de vida 4 horas, producción de video 168 horas, graduación y celebración 4 horas',
+    'Aula inaugural 4h':'Clase inaugural 4h','Projeto de vida 4h':'Proyecto de vida 4h','Produção de vídeo 168h':'Producción de video 168h','Formatura 4h':'Graduación 4h',
+    'Audiovisual e Tecnologia':'Audiovisual y Tecnología','Turma 20':'Grupo 20',
+    'Orientações de Audiovisual':'Orientaciones de Audiovisual','Programa Vocacional':'Programa Vocacional','Centro Cultural Grajaú':'Centro Cultural Grajaú',
+    'Ensino Médio completo':'Secundaria completa','Concluído':'Concluido',
+    'Certificados':'Certificados','Horas de voo':'Horas de vuelo',
+    'horas de formação certificada':'horas de formación certificada','entre 2023 e 2026':'entre 2023 y 2026',
+    '1.723 horas de formação certificada':'1.723 horas de formación certificada',
+    'Horas por formação':'Horas por formación','Vocacional':'Vocacional',
+    'Certificado':'Certificado',
+    'Programa de Formação em Audiovisual e Tecnologia, com habilitação em':'Programa de Formación en Audiovisual y Tecnología, con especialización en',
+    'Pós-Produção':'Posproducción',
+    '. Fevereiro a novembro de 2024, curso cumprido em sua totalidade.':'. De febrero a noviembre de 2024, curso completado en su totalidad.',
+    'horas':'horas','Virar ↻':'Girar ↻','Voltar ↺':'Volver ↺','Grade curricular':'Plan de estudios',
+    'Exercícios práticos':'Ejercicios prácticos','Técnicos específicos':'Técnicos específicos','Socioculturais':'Socioculturales','Conhecimentos básicos':'Conocimientos básicos',
+    'Efeitos visuais':'Efectos visuales','Animação 2D':'Animación 2D','Fluxos de trabalho':'Flujos de trabajo','História do cinema':'Historia del cine',
+    'Escola de Criadores':'Escuela de Creadores','Edição SP':'Edición SP','Conclusão':'Conclusión',
+    'Formação presencial em':'Formación presencial en','produção de vídeo':'producción de video',
+    'para campanhas de conscientização: roteiro, fotografia e iluminação de estúdio, IA, direitos autorais e economia criativa. Mais três trilhas online.':'para campañas de concientización: guion, fotografía e iluminación de estudio, IA, derechos de autor y economía creativa. Más tres rutas en línea.',
+    '4 certificados':'4 certificados','Formação presencial SP':'Formación presencial SP',
+    'Aula inaugural, projeto de vida, produção de vídeo e formatura':'Clase inaugural, proyecto de vida, producción de video y graduación',
+    'Linguagem, roteiro, fotografia, som e edição':'Lenguaje, guion, fotografía, sonido y edición',
+    'Marca, redes, design e monetização':'Marca, redes, diseño y monetización',
+    'Trilha Bônus':'Ruta extra','Indústria da música, carreira e streaming':'Industria de la música, carrera y streaming',
+    'Declaração':'Declaración','Secretaria Municipal de Cultura':'Secretaría Municipal de Cultura','Prefeitura de São Paulo':'Alcaldía de São Paulo',
+    'Participou como':'Participó como','artista vocacionado':'artista vocacional','das orientações de Audiovisual no Centro Cultural Grajaú.':'de las orientaciones de Audiovisual en el Centro Cultural Grajaú.',
+    'O começo de tudo':'El comienzo de todo','Linguagem':'Lenguaje','Orientação':'Orientación','Onde':'Dónde','Carga':'Horas',
+    'Centro Cultural Grajaú, zona sul de SP':'Centro Cultural Grajaú, zona sur de SP','48 horas em 2023':'48 horas en 2023',
+    'Foi aqui, no extremo sul, que a câmera entrou na história, ainda assinando como Loop Men.':'Fue aquí, en el extremo sur, donde la cámara entró en la historia, cuando todavía firmaba como Loop Men.',
+    'Toque num certificado para virar':'Toca un certificado para girarlo',
+    'Virar certificado do Instituto Criar para ver a grade curricular':'Girar el certificado del Instituto Criar para ver el plan de estudios',
+    'Virar certificados do Instituto KondZilla para ver as trilhas':'Girar los certificados del Instituto KondZilla para ver las rutas',
+    'Virar declaração do Programa Vocacional para ver os detalhes':'Girar la declaración del Programa Vocacional para ver los detalles',
+    'Meu contato':'Mi contacto',
+    'Tem um filme, clipe ou campanha precisando de cor, corte ou câmera? Me chama.':'¿Tienes una película, videoclip o campaña que necesita color, edición o cámara? Escríbeme.',
+    'Telefone / WhatsApp':'Teléfono / WhatsApp','Copiar':'Copiar','Abrir':'Abrir','Copiado':'Copiado','Selecionado':'Seleccionado',
+    'Portfólio criativo':'Portafolio creativo',
+    'CÂMERA':'CÁMARA','COR':'COLOR','CORTE':'CORTE','TRAÇO':'TRAZO','Role para entrar ↓':'Desliza para entrar ↓',
+    'Do set à capa.':'Del set a la portada.',
+    'Filmo, fotografo, coloro, monto e desenho. A mesma pessoa do primeiro take à arte final.':'Filmo, fotografío, coloreo, edito y dibujo. La misma persona desde la primera toma hasta el arte final.',
+    'Antes do set':'Antes del set','De onde eu venho':'De dónde vengo',
+    'O começo':'El comienzo','Extremo sul de São Paulo. A história começa aqui, de touca laranja.':'Extremo sur de São Paulo. La historia empieza aquí, con un gorro naranja.',
+    'Perto da luz':'Cerca de la luz','Repara no refletor de palco ali atrás. A luz já estava no quadro.':'Mira el reflector de escenario ahí atrás. La luz ya estaba en el cuadro.',
+    'Núcleo de Pós-Produção':'Núcleo de Posproducción','Formatura da Turma 20 do Instituto Criar: 1.462 horas de cor, corte e montagem.':'Graduación del Grupo 20 del Instituto Criar: 1.462 horas de color, corte y edición.',
+    'Com o Instituto KondZilla, mais 213 horas de vídeo, roteiro, fotografia e luz.':'Con el Instituto KondZilla, 213 horas más de video, guion, fotografía y luz.',
+    'Hoje':'Hoy','Do set à capa: câmera, cor, corte e traço, em cada projeto.':'Del set a la portada: cámara, color, corte y trazo, en cada proyecto.',
+    'João Vitor bebê, de touca laranja, sorrindo no sofá':'João Vitor de bebé, con gorro naranja, sonriendo en el sofá',
+    'João Vitor criança, de casaco azul, com um refletor de palco ao fundo':'João Vitor de niño, con chaqueta azul, con un reflector de escenario al fondo',
+    'Formatura da turma do Núcleo de Pós-Produção do Instituto Criar, todos segurando o canudo':'Graduación del grupo del Núcleo de Posproducción del Instituto Criar, todos con su diploma',
+    'João Vitor com a camiseta da Escola de Criadores, no gramado de um estádio':'João Vitor con la camiseta de la Escuela de Creadores, en el césped de un estadio',
+    'Retrato de João Vitor encostado numa coluna de tijolos':'Retrato de João Vitor apoyado en una columna de ladrillos',
+    'Bastidores':'Detrás de cámaras','Mão na massa':'Manos a la obra',
+    'Montando rig, segurando luz, operando gimbal. Role e passe pelo set.':'Armando rig, sosteniendo luz, operando el gimbal. Desliza y recorre el set.',
+    'Montando a câmera':'Armando la cámara','Rig, monitor e lente 70-200':'Rig, monitor y lente 70-200',
+    'Vídeo: João Vitor montando a câmera no chão, com lente zoom e monitor':'Video: João Vitor armando la cámara en el suelo, con lente zoom y monitor',
+    'Rig pronto':'Rig listo','Luz no laboratório':'Luz en el laboratorio','Desenhando a luz':'Dibujando la luz','O quadro':'El cuadro',
+    'Set de entrevista':'Set de entrevista','Luz, tripé e rebatedor':'Luz, trípode y rebotador','Gimbal na mão':'Gimbal en mano',
+    'Precisa de alguém assim no seu set?':'¿Necesitas a alguien así en tu set?','Falar comigo':'Hablar conmigo',
+    'Câmera montada em gaiola com monitor, sobre as sacolas da Mostra Toni Venturi':'Cámara armada en jaula con monitor, sobre las bolsas de la Muestra Toni Venturi',
+    'João Vitor segurando um bastão de luz no laboratório da cervejaria, com a equipe ao lado':'João Vitor sosteniendo un tubo de luz en el laboratorio de la cervecería, con el equipo al lado',
+    'Set de fotografia montado em volta de um tanque de inox com garrafas em cima':'Set de fotografía armado alrededor de un tanque de acero inoxidable con botellas encima',
+    'Garrafas iluminadas sobre o tanque, com refletor e painel de LED no set':'Botellas iluminadas sobre el tanque, con reflector y panel LED en el set',
+    'Set de entrevista com balão de luz, tripés e rebatedor dourado, João Vitor sentado com a câmera':'Set de entrevista con globo de luz, trípodes y rebotador dorado, João Vitor sentado con la cámara',
+    'João Vitor de gorro laranja operando uma câmera no gimbal':'João Vitor con gorro naranja operando una cámara en el gimbal',
+    'Ventania':'Ventarrón','3 cores':'3 colores','Azul':'Azul','sticker P&B':'sticker B/N',
+    'Na ilha de edição':'En la isla de edición','Selecionando o material':'Seleccionando el material','Corte e cor':'Corte y color',
+    'Vídeo: João Vitor editando no computador, com o material de um evento na tela':'Video: João Vitor editando en la computadora, con el material de un evento en pantalla',
+    'Vídeo: João Vitor no teclado, selecionando e montando o material':'Video: João Vitor en el teclado, seleccionando y editando el material',
+    'Vídeo: João Vitor de boné editando contra a luz da janela':'Video: João Vitor con gorra editando a contraluz de la ventana',
+    'No Instagram':'En Instagram','Bio':'Bio','✍️ Ilustrador':'✍️ Ilustrador','📸 Fotografia em':'📸 Fotografía en',
+    'pessoas acompanham o meu traço':'personas siguen mi trazo','Seguir @loopim._ ↗':'Seguir a @loopim._ ↗','Destaques do Instagram':'Destacados de Instagram',
+    'Speed art':'Speed art','Stickers':'Stickers','Drop ativo':'Drop activo','Adesivo solto':'Sticker suelto','Loop':'Loop','Arte em viagem':'Arte de viaje',
+    'Do rascunho à arte final':'Del boceto al arte final',
+    'No destaque Speed art do Instagram eu mostro o processo acelerado de cada desenho, do começo até a arte pronta.':'En el destacado Speed art de Instagram muestro el proceso acelerado de cada dibujo, desde el comienzo hasta el arte terminado.',
+    'Assistir os speed arts no Instagram':'Ver los speed arts en Instagram','Assistir os speed arts ↗':'Ver los speed arts ↗',
+    'Adesivos':'Stickers','Drop de adesivos':'Drop de stickers','Drop':'Drop','ativo':'activo',
+    'Meus personagens também viram adesivo. Tem drop rolando: pede pelo direct ou pelo WhatsApp.':'Mis personajes también se vuelven stickers. Hay un drop en curso: pídelo por mensaje directo o por WhatsApp.',
+    'Pedir pelo direct ↗':'Pedir por mensaje directo ↗','WhatsApp ↗':'WhatsApp ↗','Ver o drop ↗':'Ver el drop ↗',
+    'Últimos posts':'Últimas publicaciones','Ver o perfil ↗':'Ver el perfil ↗',
+    'Personagem abraçando um lápis gigante':'Personaje abrazando un lápiz gigante','Quatro versões coloridas do mesmo personagem, estilo pop art':'Cuatro versiones de colores del mismo personaje, estilo pop art',
+    'Coração vermelho sorridente':'Corazón rojo sonriente','Lettering colorido com estrelas':'Lettering de colores con estrellas','Lettering branco com estrelas e cores':'Lettering blanco con estrellas y colores',
+    'Lettering amarelo e roxo com personagens':'Lettering amarillo y morado con personajes','Personagem atrás de um balão rosa':'Personaje detrás de un globo rosa',
+    'Personagem de boné azul e roxo':'Personaje con gorra azul y morada','Três personagens lado a lado em cores fortes':'Tres personajes lado a lado en colores fuertes',
+    'Cores do site':'Colores del sitio','Roxo e amarelo':'Morado y amarillo','Azul e vermelho':'Azul y rojo','Preto e branco':'Blanco y negro',
+    'Vagas':'Plazas','Encontro de carros':'Encuentro de autos','22 nov 2026':'22 nov 2026',
+    'Cobertura fotográfica do encontro LOWPARKING: clássicos cromados, rebaixados e esportivos fotografados de perto, com tratamento no Lightroom. Algumas fotos viraram peças de design no Photoshop, com rodas em movimento, reflexos e luz.':'Cobertura fotográfica del encuentro LOWPARKING: clásicos cromados, autos bajados y deportivos fotografiados de cerca, con edición en Lightroom. Algunas fotos se volvieron piezas de diseño en Photoshop, con ruedas en movimiento, reflejos y luz.',
+    'Design / manipulação de imagem':'Diseño / manipulación de imagen',
+    'Fotografia + design · Photoshop':'Fotografía + diseño · Photoshop',
+    'Do estacionamento pro pôster':'Del estacionamiento al póster',
+    'Ver peças':'Ver piezas','Design':'Diseño','Fotos':'Fotos',
+    'Ver o álbum completo no Lightroom ↗':'Ver el álbum completo en Lightroom ↗',
+    'Imagem ampliada':'Imagen ampliada','Anterior':'Anterior','Próxima':'Siguiente',
+    'Traseira de um Dodge clássico vermelho e branco, com lanternas cromadas':'Parte trasera de un Dodge clásico rojo y blanco, con faros cromados',
+    'Opala laranja com faixas pretas no estacionamento do encontro':'Opala naranja con franjas negras en el estacionamiento del encuentro',
+    'Foto do encontro LOWPARKING':'Foto del encuentro LOWPARKING',
+    'Roda em movimento: desfoque radial e cor':'Rueda en movimiento: desenfoque radial y color',
+    'Frente de Buick vermelho com cromados realçados':'Frente de un Buick rojo con cromados realzados',
+    'Ornamento de capô com reflexos de luz':'Adorno de capó con reflejos de luz',
+    'Buick vermelho e preto com vazamento de luz':'Buick rojo y negro con fuga de luz',
+    'Carro de polícia alemão em ângulo baixo':'Patrulla alemana en ángulo bajo',
+    'Esportivo em ângulo inclinado':'Deportivo en ángulo inclinado',
+    'Portas tesoura abertas contra o sol':'Puertas de tijera abiertas contra el sol',
+    'Opala laranja de perto':'Opala naranja de cerca',
+    'Já trabalhei com':'Ya trabajé con','Sem surpresa no meio do caminho':'Sin sorpresas en el camino',
+    'Como eu trabalho':'Cómo trabajo','Como trabalho':'Cómo trabajo','Conversa':'Conversación',
+    'Você me conta a ideia, o prazo e a verba, pelo formulário ou no WhatsApp.':'Me cuentas la idea, el plazo y el presupuesto, por el formulario o por WhatsApp.',
+    'Orçamento':'Presupuesto',
+    'Mando o valor, o que está incluído e o prazo de entrega, tudo por escrito.':'Te envío el precio, lo que incluye y el plazo de entrega, todo por escrito.',
+    'Sinal de 50%':'Anticipo del 50%',
+    'Com o sinal pago por Pix, a data fica reservada e o trabalho começa.':'Con el anticipo pagado, la fecha queda reservada y empieza el trabajo.',
+    'Entrega e ajustes':'Entrega y ajustes',
+    'Entrego, você revisa e eu faço até 2 rodadas de ajuste. O restante é pago na entrega final.':'Entrego, tú revisas y hago hasta 2 rondas de ajustes. El resto se paga en la entrega final.',
+    'Perguntas frequentes':'Preguntas frecuentes','Pedir um orçamento':'Pedir un presupuesto',
+    'Quanto tempo leva?':'¿Cuánto tiempo toma?',
+    'Depende do trabalho. Como referência: reels em 3 a 5 dias úteis, fotos de evento tratadas em até 7 dias e videoclipe em 1 a 2 semanas. O prazo certo vai no orçamento.':'Depende del trabajo. Como referencia: reels en 3 a 5 días hábiles, fotos de evento editadas en hasta 7 días y videoclip en 1 a 2 semanas. El plazo exacto va en el presupuesto.',
+    'Quantas alterações estão incluídas?':'¿Cuántos cambios están incluidos?',
+    'Duas rodadas de ajuste. Mudanças grandes de rumo depois disso (outra música, outra história, outro estilo) entram como novo orçamento.':'Dos rondas de ajustes. Los cambios grandes de rumbo después de eso (otra canción, otra historia, otro estilo) van en un nuevo presupuesto.',
+    'Como é o pagamento?':'¿Cómo es el pago?',
+    '50% para reservar a data e 50% na entrega final, por Pix. Em trabalhos maiores dá para combinar parcelas.':'50% para reservar la fecha y 50% en la entrega final, por Pix (transferencia instantánea brasileña) o transferencia internacional. En trabajos más grandes se pueden acordar cuotas.',
+    'Você vai até o local?':'¿Vas hasta el lugar?',
+    'Sim, em São Paulo e região. Quando o lugar é longe, o transporte entra no orçamento.':'Sí, en São Paulo y alrededores. Si el lugar queda lejos, el transporte entra en el presupuesto.',
+    'Em que formato recebo o material?':'¿En qué formato recibo el material?',
+    'Vídeo em MP4 pronto para redes e telão, no tamanho que você precisar (horizontal, vertical ou quadrado). Fotos em JPG em alta qualidade e em versão leve para redes. Outros formatos, a combinar.':'Video en MP4 listo para redes y pantallas, en el tamaño que necesites (horizontal, vertical o cuadrado). Fotos en JPG de alta calidad y en versión liviana para redes. Otros formatos, a convenir.',
+    'Posso pedir só a cor ou só a montagem?':'¿Puedo pedir solo el color o solo la edición?',
+    'Pode. Faço só o color grading de um material já montado, só a montagem, ou o pacote completo.':'Sí. Hago solo el color grading de un material ya editado, solo la edición o el paquete completo.',
+    'Você mostra o trabalho no seu portfólio?':'¿Muestras el trabajo en tu portafolio?',
+    'Sim, depois que o projeto for lançado. Se o trabalho for confidencial, é só avisar antes e ele não aparece.':'Sí, después de que el proyecto se lance. Si el trabajo es confidencial, solo avísame antes y no aparece.',
+    'Atende ONG e projeto social?':'¿Trabajas con ONG y proyectos sociales?',
+    'Sim, com valor social. Me conta o projeto que a gente encontra um formato que caiba.':'Sí, con tarifa social. Cuéntame el proyecto y encontramos un formato que funcione.',
+    'Disponível para novos projetos · respondo em até 24 h':'Disponible para nuevos proyectos · respondo en hasta 24 h','Materiais':'Materiales',
+    'Portfólio em PDF':'Portafolio en PDF','Salvar contato':'Guardar contacto','Compartilhar':'Compartir',
+    'Orçamento sem complicação':'Presupuesto sin complicaciones','Me conta do seu projeto':'Cuéntame de tu proyecto',
+    'Responda o que souber. No final, a mensagem sai pronta para você me mandar no WhatsApp ou por e-mail.':'Responde lo que sepas. Al final, el mensaje queda listo para que me lo envíes por WhatsApp o por e-mail.',
+    '1 · O que você precisa?':'1 · ¿Qué necesitas?','2 · Que tipo de projeto?':'2 · ¿Qué tipo de proyecto?','3 · Verba aproximada':'3 · Presupuesto aproximado','4 · Prazo':'4 · Plazo','5 · Conte um pouco':'5 · Cuéntame un poco',
+    'Seu nome':'Tu nombre','Como posso te chamar?':'¿Cómo te llamo?','Ex.: clipe de 3 minutos, já gravado, preciso de montagem e cor.':'Ej.: videoclip de 3 minutos, ya grabado, necesito edición y color.',
+    'Edição / montagem':'Edición / montaje','Ilustração':'Ilustración','Câmera / set':'Cámara / set','Identidade visual / design':'Identidad visual / diseño','Outro':'Otro',
+    'Filme / curta':'Película / cortometraje','Evento':'Evento','Campanha / marca':'Campaña / marca','Redes sociais':'Redes sociales',
+    'Até R$ 500':'Hasta R$ 500','R$ 500 a 1.500':'R$ 500 a 1.500','R$ 1.500 a 3.000':'R$ 1.500 a 3.000','Acima de R$ 3.000':'Más de R$ 3.000','Prefiro conversar':'Prefiero conversarlo',
+    'Enviar pelo WhatsApp':'Enviar por WhatsApp','Enviar por e-mail':'Enviar por e-mail',
+    'Escolha pelo menos o que você precisa ou escreva um pouco sobre o projeto.':'Elige al menos lo que necesitas o escribe un poco sobre el proyecto.',
+    'Uso cookies só para saber quantas pessoas visitam o site e o que mais chama atenção.':'Uso cookies solo para saber cuántas personas visitan el sitio y qué llama más la atención.','Aceitar':'Aceptar','Recusar':'Rechazar','Aviso de cookies':'Aviso de cookies','Abrir o seu painel secreto':'Abrir tu panel secreto',
+    'Trocar entre o autorretrato em foto e o autorretrato ilustrado':'Cambiar entre el autorretrato en foto y el ilustrado','No traço':'En el trazo','Na lente':'En el lente','↻ toque para trocar':'↻ toca para cambiar',
+    'Autorretrato ilustrado: rosto em azul com cabelo black, óculos e grafites laranja e rosa em spray':'Autorretrato ilustrado: rostro en azul con cabello afro, gafas y grafitis naranja y rosa en spray',
+    'Autorretrato em lente olho de peixe: João Vitor sorrindo e puxando a boca, com rabiscos e estrelas desenhados por cima':'Autorretrato con lente ojo de pez: João Vitor sonriendo y estirándose la boca, con garabatos y estrellas dibujados encima',
+    'Foco Errado · fotografia':'Foco Errado · fotografía',
+    'Câmera na mão pelas ruas de São Paulo: atos, retratos, noite e still de produto. Tudo tratado por mim no Lightroom.':'Cámara en mano por las calles de São Paulo: manifestaciones, retratos, noche y still de producto. Todo editado por mí en Lightroom.',
+    'Fotos em destaque':'Fotos destacadas','Folha de contato ·':'Hoja de contactos ·','fotos':'fotos','Filtrar fotografias':'Filtrar fotografías',
+    'Rua':'Calle','Noite':'Noche','Still':'Still','Cena':'Escena',
+    'Instagram @focoerrado_ ↗':'Instagram @focoerrado_ ↗','Ver tudo no Lightroom ↗':'Ver todo en Lightroom ↗','Behance Foco Errado ↗':'Foco Errado en Behance ↗',
+    'Na mesa de edição':'En la mesa de edición','antes → depois':'antes → después',
+    'A foto como saiu da câmera e como ficou depois do tratamento no Lightroom. A linha passa do original para a versão final.':'La foto como salió de la cámara y cómo quedó después de la edición en Lightroom. La línea pasa del original a la versión final.',
+    'Retrato de perfil de um jovem tatuado':'Retrato de perfil de un joven tatuado',
+    'Homem sorri de braços abertos entre fumaça verde e bandeiras numa manifestação':'Hombre sonríe con los brazos abiertos entre humo verde y banderas en una manifestación',
+    'Homem de boné do Brasil aponta dentro de um vagão de metrô':'Hombre con gorra de Brasil señala dentro de un vagón de metro',
+    'Mulher de óculos sorri com a mão no queixo numa rua de comércio':'Mujer con gafas sonríe con la mano en el mentón en una calle comercial',
+    'Manifestante mascarado entre bandeiras vermelhas':'Manifestante enmascarado entre banderas rojas',
+    'Multidão de vermelho e uma pessoa de cocar num ato na avenida':'Multitud de rojo y una persona con penacho en una manifestación en la avenida',
+    'Pessoa sorri segurando o cartaz Brasil não cabe no quintal de ninguém':'Persona sonríe con el cartel Brasil no cabe en el patio de nadie',
+    'Jovens de vermelho sentados numa marquise acima do ato':'Jóvenes de rojo sentados en una marquesina sobre la manifestación',
+    'Três pessoas maquiadas de palhaço posando numa rua à noite':'Tres personas maquilladas de payaso posando en una calle de noche',
+    'Pessoa sob luz vermelha numa rua à noite':'Persona bajo luz roja en una calle de noche',
+    'Homem de barba grisalha e óculos sorrindo de perto':'Hombre de barba canosa y gafas sonriendo de cerca',
+    'Dupla vestida de jeans posando diante de um muro escrito':'Dúo vestido de jeans posando frente a un muro escrito',
+    'Mão segurando cartas ilustradas em leque':'Mano sosteniendo cartas ilustradas en abanico',
+    'Pessoas trocando adesivos numa feira à noite':'Personas intercambiando stickers en una feria de noche',
+    'Rapaz olhando o celular na rua, em preto e branco':'Joven mirando el celular en la calle, en blanco y negro',
+    'Rua do centro de São Paulo com prédios antigos, em preto e branco':'Calle del centro de São Paulo con edificios antiguos, en blanco y negro',
+    'Retrato de perfil de um jovem tatuado, em preto e branco':'Retrato de perfil de un joven tatuado, en blanco y negro',
+    'Adesivo colado num poste, em preto e branco':'Sticker pegado en un poste, en blanco y negro',
+    'Bebida e doce numa bandeja de madeira':'Bebida y dulce en una bandeja de madera',
+    'Luminária de parede numa fachada de concreto':'Lámpara de pared en una fachada de concreto',
+    'Copo de bebida sobre uma bandeja de madeira':'Vaso de bebida sobre una bandeja de madera',
+    'Mesa de produtos com sacola e vela acesa':'Mesa de productos con bolsa y vela encendida',
+    'Pessoa sentada num ambiente escuro com janela iluminada':'Persona sentada en un ambiente oscuro con una ventana iluminada',
+    'Mulher em pé numa sala com luz colorida':'Mujer de pie en una sala con luz de colores',
+    'Jovem olhando para cima numa sala com luz quente':'Joven mirando hacia arriba en una sala con luz cálida',
+    'Rapaz de bigode cozinhando numa cozinha azulada':'Joven de bigote cocinando en una cocina azulada',
+    'curta':'cortometraje','versão acessível':'versión accesible','foodfilm':'foodfilm',
+    'Depois de ser demitida injustamente por denunciar um caso de assédio no trabalho, Dominique, uma jovem sonhadora, entra em depressão e conta com a ajuda da mãe para voltar a enxergar a bondade nas pessoas.':'Después de ser despedida injustamente por denunciar un caso de acoso en el trabajo, Dominique, una joven soñadora, cae en depresión y cuenta con la ayuda de su madre para volver a ver la bondad en las personas.',
+    'Cenografia':'Escenografía','Correção de cor':'Corrección de color','Pôster':'Póster',
+    'Foodfilm com estética dos anos 80: rosa, roxo, armários de escola e textura de fita VHS. Comandei o setor de pós-produção e fiz a cor do filme.':'Foodfilm con estética de los años 80: rosa, morado, casilleros escolares y textura de cinta VHS. Dirigí el área de posproducción e hice el color de la película.',
+    'Lucas, 19 anos, enfrenta problemas no emprego. Nos dias sozinho, voltam velhos sentimentos de solidão e medo. Com ajuda, ele começa a lutar pela própria saúde mental.':'Lucas, de 19 años, enfrenta problemas en el trabajo. En los días a solas vuelven viejos sentimientos de soledad y miedo. Con ayuda, empieza a luchar por su salud mental.',
+    '2º assistente de montagem':'2.º asistente de edición','Assistir no YouTube ↗':'Ver en YouTube ↗',
+    'Thumbnail ilustrada de Sonhos Roubados: personagem vermelha deitada sob uma lua e o título ondulado':'Miniatura ilustrada de Sonhos Roubados: personaje rojo acostado bajo una luna y el título ondulado',
+    'Três jovens com roupas rosa dos anos 80 olhando para cima, uma segura um copo de shake':'Tres jóvenes con ropa rosa de los años 80 mirando hacia arriba, una sostiene un vaso de batido',
+    'Jovem de óculos lendo uma carta em uma sala com pouca luz':'Joven con gafas leyendo una carta en una sala con poca luz',
+    'Assistir Sonhos Roubados aqui':'Ver Sonhos Roubados aquí','Assistir SHAKE80 aqui':'Ver SHAKE80 aquí','Assistir Inércia aqui':'Ver Inércia aquí','Assistir La Aura aqui':'Ver La Aura aquí',
+    'Direção de fotografia':'Dirección de fotografía','Direção de pós-produção':'Dirección de posproducción','Cartaz':'Póster',
+    'Assistir Às Margens aqui':'Ver Às Margens aquí','Cena de Às Margens':'Escena de Às Margens','Comporta':'Compuerta',
+    'Curta · Jardim Lapenna, São Miguel Paulista':'Cortometraje · Jardim Lapenna, São Miguel Paulista',
+    'A água sobe. O bairro fica.':'El agua sube. El barrio se queda.',
+    'Às Margens parte de uma pergunta incômoda: por que, mesmo perdendo tudo nas enchentes, as pessoas continuam morando no Jardim Lapenna? O filme mostra que os alagamentos não são acidente natural, e sim consequência de decisões urbanas que empurram a periferia para áreas vulneráveis.':'Às Margens parte de una pregunta incómoda: ¿por qué, aun perdiéndolo todo en las inundaciones, la gente sigue viviendo en el Jardim Lapenna? La película muestra que las inundaciones no son un accidente natural, sino la consecuencia de decisiones urbanas que empujan a la periferia hacia zonas vulnerables.',
+    'Comporta aberta':'Compuerta abierta','Assistir aqui':'Ver aquí','Abrir no YouTube ↗':'Abrir en YouTube ↗',
+    'Videopoema vertical · Anne Almeida':'Videopoema vertical · Anne Almeida','Capa':'Portada','Videopoema vertical':'Videopoema vertical',
+    '20 andares de poesia':'20 pisos de poesía','Andar':'Piso',
+    'Videopoema de pré-lançamento do livro':'Videopoema de prelanzamiento del libro',
+    ', de Anne Almeida. Filmado e montado em 9:16, para ser visto no celular: a cidade que cresce para cima, em colagens de trem, prédio e asfalto.':', de Anne Almeida. Filmado y editado en 9:16, para verse en el celular: la ciudad que crece hacia arriba, en collages de tren, edificio y asfalto.',
+    'Trailer · 22 s':'Tráiler · 22 s','Videopoema completo · 1:44':'Videopoema completo · 1:44',
+    'Trailer de Cidade Vertical tocando sem som':'Tráiler de Cidade Vertical reproduciéndose sin sonido',
+    'Ligar o som do trailer':'Activar el sonido del tráiler','Desligar o som do trailer':'Silenciar el tráiler','Vídeo de Cidade Vertical':'Video de Cidade Vertical',
+    'Início':'Inicio','Menu':'Menú',
+    'Identidade visual · Branding':'Identidad visual · Branding','Branding':'Branding',
+    'Hamburgueria com cara de quem come com a mão. Criei o personagem, o logo e a identidade, e levei para sacola, caixa, copo e papel de embrulho.':'Hamburguesería con cara de comer con las manos. Creé el personaje, el logo y la identidad, y los llevé a bolsa, caja, vaso y papel de envoltorio.',
+    'Aplicações':'Aplicaciones','Ver o case no Behance ↗':'Ver el caso en Behance ↗',
+    'Logo Lambuza. Clique para trocar o fundo.':'Logo Lambuza. Haz clic para cambiar el fondo.','Clique: fundo claro ou escuro':'Clic: fondo claro u oscuro',
+    'Logo Lambuza: personagem de boné mordendo, com o nome em laranja':'Logo Lambuza: personaje con gorra dando un mordisco, con el nombre en naranja',
+    'Sacola de entrega Lambuza, preta e laranja, com o personagem':'Bolsa de entrega Lambuza, negra y naranja, con el personaje',
+    'Caixas e embalagens Lambuza com hambúrguer':'Cajas y empaques Lambuza con hamburguesa','Copos Lambuza laranja e pretos':'Vasos Lambuza naranjas y negros',
+    'Hambúrguer embrulhado no papel com o logo Lambuza':'Hamburguesa envuelta en papel con el logo Lambuza',
+    'Mais no Behance':'Más en Behance','Ver perfil completo ↗':'Ver perfil completo ↗',
+    'A cidade escreve':'La ciudad escribe','Filme · fotografia · montagem':'Película · fotografía · edición',
+    'Dois artistas, duas tipografias: pixo e lettering nas ruas de SP.':'Dos artistas, dos tipografías: pixação y lettering en las calles de SP.',
+    'Mano Bilbo na edição':'Mano Bilbo en la edición','Design · foto · edição':'Diseño · foto · edición','Retrato e tipografia para o artista Mano Bilbo.':'Retrato y tipografía para el artista Mano Bilbo.',
+    'Folhito, o gênio':'Folhito, el genio','Ilustração · animação':'Ilustración · animación','Personagem desenhado e animado, saindo da lâmpada.':'Personaje dibujado y animado, saliendo de la lámpara.',
+    'Montagem · After Effects':'Edición · After Effects','Bastidores editados com tipografia em movimento.':'Detrás de cámaras editado con tipografía en movimiento.',
+    'Intro dinâmica':'Intro dinámica','Montagem · desenho':'Edición · dibujo','Abertura animada com desenho e cortes rápidos.':'Apertura animada con dibujo y cortes rápidos.',
+    'Caveiras':'Calaveras','Personagem · 3 versões':'Personaje · 3 versiones','Sorriso':'Sonrisa','Corrente':'Cadena',
+    'Graffiti · bomb':'Graffiti · bomb','Jovens lideranças':'Jóvenes líderes','Ilustração · capa':'Ilustración · portada','Personagem · gênio':'Personaje · genio',
+    'Projeto':'Proyecto','Formato':'Formato','Curta feito em 24 horas':'Cortometraje hecho en 24 horas',
+    'Uma cidade que não para, em cor.':'Una ciudad que no para, en color.',
+    'Da Estação da Luz ao ateliê: fiz o color grading do curta, ajudei na montagem e desenhei a capa. Tudo em 24 horas.':'De la Estação da Luz al taller: hice el color grading del corto, ayudé en la edición y diseñé la portada. Todo en 24 horas.',
+    'Assistir prévia · 33 s':'Ver avance · 33 s','Prévia de Cidade Errante':'Avance de Cidade Errante',
+    'Ilustrador':'Ilustrador','Pular intro':'Saltar intro',
+    'Passe o mouse: é spray. Clique para trocar a cor.':'Pasa el mouse: es spray. Haz clic para cambiar el color.',
+    'Adesivos das ilustrações de João Vitor. Arraste para mudar de lugar.':'Stickers de las ilustraciones de João Vitor. Arrástralos para cambiarlos de lugar.',
+    'Adesivo $ Dog':'Sticker $ Dog','Adesivo Ventania, versão verde neon':'Sticker Ventarrón, versión verde neón','Adesivo Franken':'Sticker Franken',
+    'Adesivo LM Cromado':'Sticker LM Cromado','Adesivo Óculos Vermelhos':'Sticker Gafas Rojas',
+    'Ilustrador, audiovisual, graffiti, câmera, cor, montagem, lettering e sticker':'Ilustrador, audiovisual, graffiti, cámara, color, edición, lettering y sticker',
+    'Opa, me chamo João Vítor':'Hola, me llamo João Vítor',
+    'Documentário de Luís Nassif sobre um século de imprensa brasileira e sobre quem controla a notícia no país, com jornalistas, professores e pesquisadores. Fiz a cor do filme e ajudei na montagem do trailer.':'Documental de Luís Nassif sobre un siglo de prensa brasileña y sobre quién controla la noticia en el país, con periodistas, profesores e investigadores. Hice el color de la película y ayudé en la edición del tráiler.',
+    'Assistente de montagem do trailer':'Asistente de edición del tráiler',
+    'Título Uma História da Mídia, por Luís Nassif, em letras azuis brilhantes com linhas de TV':'El título Uma História da Mídia, de Luís Nassif, en letras azules brillantes con líneas de TV',
+    'O jornalista Caio Tulio Costa em entrevista, com a cor final do filme':'El periodista Caio Tulio Costa en entrevista, con el color final de la película',
+    'No ar':'Al aire','trailer oficial':'tráiler oficial','Um século de imprensa em 2 minutos':'Un siglo de prensa en 2 minutos',
+    'Trailer de Uma História da Mídia':'Tráiler de Uma História da Mídia','Assistir o trailer':'Ver el tráiler',
+    'Antes e depois da cor':'El color, antes y después',
+    'Arraste a linha. À esquerda, o material como chegou da câmera; à direita, a cor final do filme. Toque num entrevistado para trocar a cena.':'Arrastra la línea. A la izquierda, el material como salió de la cámara; a la derecha, el color final de la película. Toca a un entrevistado para cambiar de escena.',
+    'Escolher cena':'Elegir escena','Antes':'Antes','Depois':'Después','Comparar antes e depois da cor':'Comparar el color antes y después',
+    'Sequência do trailer aberta no Adobe Premiere, com 18 trilhas de vídeo e 15 de áudio':'Secuencia del tráiler abierta en Adobe Premiere, con 18 pistas de video y 15 de audio',
+    'Na timeline':'En la línea de tiempo',
+    'O trailer foi montado no Premiere: arquivo de TV, capas de jornal, protestos e as entrevistas, costurados em 18 trilhas de vídeo e 15 de áudio.':'El tráiler se editó en Premiere: archivo de TV, portadas de periódicos, protestas y las entrevistas, unidos en 18 pistas de video y 15 de audio.',
+    'Entrevistados':'Entrevistados','Jornalista':'Periodista','Jornalista e diretor':'Periodista y director','Psicanalista':'Psicoanalista',
+    'Jornalista e professora':'Periodista y profesora','Jornalista e professor da ECA-USP':'Periodista y profesor de la ECA-USP','Diretora executiva do Metrópoles':'Directora ejecutiva de Metrópoles'
+  };
+  const DICT={en:EN, es:ES};
+  const MONTHS={en:{jan:'Jan',fev:'Feb',mar:'Mar',abr:'Apr',mai:'May',jun:'Jun',jul:'Jul',ago:'Aug',set:'Sep',out:'Oct',nov:'Nov',dez:'Dec'},
+    es:{jan:'ene',fev:'feb',mar:'mar',abr:'abr',mai:'may',jun:'jun',jul:'jul',ago:'ago',set:'sep',out:'oct',nov:'nov',dez:'dic'}};
+  const PATTERNS_ES=[
+    [/^Ampliar foto (\d+): (.+)$/, (m)=>'Ampliar foto '+m[1]+': '+tr(m[2])],
+    [/^Ampliar foto (\d+)$/, (m)=>'Ampliar foto '+m[1]],
+    [/^Ampliar: (.+)$/, (m)=>'Ampliar: '+tr(m[1])],
+    [/^Antes e depois da edição: (.+)$/, (m)=>'Antes y después de la edición: '+tr(m[1])],
+    [/^Ver foto (\d+): (.+)$/, (m)=>'Ver foto '+m[1]+': '+tr(m[2])],
+    [/^Ver (.+) em 3D$/, (m)=>'Ver '+tr(m[1])+' en 3D'],
+    [/^Ver (.+) antes e depois$/, (m)=>'Ver a '+m[1]+' antes y después'],
+    [/^(.+) antes da correção de cor$/, (m)=>m[1]+' antes de la corrección de color'],
+    [/^(.+) com a cor final do filme$/, (m)=>m[1]+' con el color final de la película'],
+    [/^Paleta (.+)$/, (m)=>'Paleta '+tr(m[1]).toLowerCase()]
+  ];
   const PATTERNS=[
     [/^Ampliar foto (\d+): (.+)$/, (m)=>'Enlarge photo '+m[1]+': '+tr(m[2])],
     [/^Ampliar foto (\d+)$/, (m)=>'Enlarge photo '+m[1]],
@@ -440,15 +871,19 @@
     [/^Antes e depois da edição: (.+)$/, (m)=>'Before and after editing: '+tr(m[1])],
     [/^Ver foto (\d+): (.+)$/, (m)=>'View photo '+m[1]+': '+tr(m[2])],
     [/^Ver (.+) em 3D$/, (m)=>'View '+tr(m[1])+' in 3D'],
+    [/^Ver (.+) antes e depois$/, (m)=>'See '+m[1]+' before and after'],
+    [/^(.+) antes da correção de cor$/, (m)=>m[1]+' before color correction'],
+    [/^(.+) com a cor final do filme$/, (m)=>m[1]+' with the final color of the film'],
     [/^Paleta (.+)$/, (m)=>tr(m[1])+' palette']
   ];
   function months(s){
     if(!/\d|–/.test(s)) return s;
-    return s.replace(/(^|[\s–(])(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)(?=$|[\s–)])/gi,(a,p,mo)=>p+MONTHS[mo.toLowerCase()]);
+    return s.replace(/(^|[\s–(])(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)(?=$|[\s–)])/gi,(a,p,mo)=>p+MONTHS[lang][mo.toLowerCase()]);
   }
   function tr(s){
-    if(Object.prototype.hasOwnProperty.call(EN,s)) return EN[s];
-    for(const [re,fn] of PATTERNS){ const m=s.match(re); if(m) return fn(m); }
+    const D=DICT[lang]||EN;
+    if(Object.prototype.hasOwnProperty.call(D,s)) return D[s];
+    for(const [re,fn] of (lang==='es'?PATTERNS_ES:PATTERNS)){ const m=s.match(re); if(m) return fn(m); }
     if(s.includes(' · ')) return s.split(' · ').map(tr).join(' · ');
     return months(s);
   }
@@ -464,7 +899,7 @@
     if(skip(n)) return;
     if(lastText.get(n)!==n.nodeValue) origText.set(n,n.nodeValue);
     const o=origText.get(n); if(o==null) return;
-    const v= lang==='en'? trKeep(o) : o;
+    const v= lang!=='pt'? trKeep(o) : o;
     if(n.nodeValue!==v) n.nodeValue=v;
     lastText.set(n,n.nodeValue);
   }
@@ -473,7 +908,7 @@
     let rec=origAttr.get(el); if(!rec){ rec={}; origAttr.set(el,rec); }
     ATTRS.forEach(a=>{ if(!el.hasAttribute(a)) return; const cur=el.getAttribute(a);
       if(!rec[a]||cur!==rec[a].last) rec[a]={orig:cur};
-      const v= lang==='en'? tr(cur===rec[a].last?rec[a].orig:rec[a].orig) : rec[a].orig;
+      const v= lang!=='pt'? tr(rec[a].orig) : rec[a].orig;
       if(cur!==v) el.setAttribute(a,v); rec[a].last=el.getAttribute(a); });
   }
   function walk(root){
@@ -487,7 +922,7 @@
   let seed=11; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
   function recut(el){
     if(!el.dataset.pt) el.dataset.pt=el.getAttribute('aria-label')||el.textContent.trim();
-    const txt= lang==='en'? tr(el.dataset.pt) : el.dataset.pt;
+    const txt= lang!=='pt'? tr(el.dataset.pt) : el.dataset.pt;
     if(el.getAttribute('aria-label')===txt && el.dataset.cutLang===lang) return;
     el.setAttribute('aria-label',txt); el.dataset.cutLang=lang; el.textContent='';
     txt.split(' ').forEach(word=>{ const w=document.createElement('span'); w.className='w'; w.setAttribute('aria-hidden','true');
@@ -495,9 +930,10 @@
         s.style.setProperty('--r',((rnd()-.5)*12).toFixed(1)+'deg'); s.style.setProperty('--y',((rnd()-.5)*6).toFixed(1)+'px'); w.appendChild(s); });
       el.appendChild(w); });
   }
-  const META={pt:{title:document.title, desc:(document.querySelector('meta[name=description]')||{}).content}, en:{title:'João Vitor · Kifita', desc:'Portfolio of João Vitor Alves (Kifita): post-production, color grading, camera operation, photography and illustration. Far south of São Paulo, Brazil.'}};
+  const META={pt:{title:document.title, desc:(document.querySelector('meta[name=description]')||{}).content}, en:{title:'João Vitor · Kifita', desc:'Portfolio of João Vitor Alves (Kifita): post-production, color grading, camera operation, photography and illustration. Far south of São Paulo, Brazil.'},
+    es:{title:'João Vitor · Kifita', desc:'Portafolio de João Vitor Alves (Kifita): posproducción, color grading, operación de cámara, fotografía e ilustración. Extremo sur de São Paulo, Brasil.'}};
   function apply(l){
-    lang=l; document.documentElement.lang= l==='en'?'en':'pt-BR';
+    lang=l; document.documentElement.lang= l==='pt'?'pt-BR':l;
     document.querySelectorAll('[data-cut]').forEach(recut);
     walk(document.body);
     document.title=META[l].title; const md=document.querySelector('meta[name=description]'); if(md&&META[l].desc) md.content=META[l].desc;
@@ -506,7 +942,7 @@
     window.dispatchEvent(new Event('resize'));
   }
   new MutationObserver(ms=>{
-    if(lang!=='en') return;
+    if(lang==='pt') return;
     for(const m of ms){
       if(m.type==='characterData'){ if(lastText.get(m.target)!==m.target.nodeValue) doText(m.target); }
       else if(m.type==='attributes'){ if(ATTRS.includes(m.attributeName)&&m.target.nodeType===1&&!m.target.hasAttribute('data-cut')){ const rec=origAttr.get(m.target); const cur=m.target.getAttribute(m.attributeName); if(!rec||!rec[m.attributeName]||rec[m.attributeName].last!==cur) doAttrs(m.target); } }
@@ -517,15 +953,16 @@
   /* botão PT | EN */
   const nav=document.querySelector('.nav');
   if(nav){
-    const sw=document.createElement('div'); sw.className='lang-switch'; sw.setAttribute('role','group'); sw.setAttribute('aria-label','Idioma / Language');
-    sw.innerHTML='<button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português">PT</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>';
+    const sw=document.createElement('div'); sw.className='lang-switch'; sw.setAttribute('role','group'); sw.setAttribute('aria-label','Idioma / Language / Idioma');
+    sw.innerHTML='<button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português">PT</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button><button type="button" data-lang="es" aria-pressed="false" lang="es" title="Español">ES</button>';
     sw.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b&&b.dataset.lang!==lang) apply(b.dataset.lang); });
     nav.appendChild(sw);
   }
   let start='pt';
   const q=new URLSearchParams(location.search).get('lang');
-  if(q==='en'||q==='pt') start=q;
+  const OK=['pt','en','es'];
+  if(OK.includes(q)) start=q;
   else { let saved=null; try{ saved=localStorage.getItem('kifita-lang'); }catch(e){}
-    if(saved==='en'||saved==='pt') start=saved; else if(!/^pt/i.test(navigator.language||'pt')) start='en'; }
-  if(start==='en') apply('en');
+    if(OK.includes(saved)) start=saved; else { const nl=navigator.language||'pt'; if(/^es/i.test(nl)) start='es'; else if(!/^pt/i.test(nl)) start='en'; } }
+  if(start!=='pt') apply(start);
 })();

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /painel-k7.html
+
+Sitemap: https://loopmen-aqui.github.io/kifita.github.io/sitemap.xml

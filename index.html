@@ -21,6 +21,31 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image:alt" content="João Vitor (Kifita): color grading, montagem, câmera, fotografia e ilustração">
+<link rel="canonical" href="https://loopmen-aqui.github.io/kifita.github.io/" id="canon">
+<link rel="alternate" hreflang="pt-BR" href="https://loopmen-aqui.github.io/kifita.github.io/">
+<link rel="alternate" hreflang="en" href="https://loopmen-aqui.github.io/kifita.github.io/?lang=en">
+<link rel="alternate" hreflang="es" href="https://loopmen-aqui.github.io/kifita.github.io/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://loopmen-aqui.github.io/kifita.github.io/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Person","@id":"https://loopmen-aqui.github.io/kifita.github.io/#joao","name":"João Vitor Alves","alternateName":["Kifita","Loop Men"],"url":"https://loopmen-aqui.github.io/kifita.github.io/","image":"https://loopmen-aqui.github.io/kifita.github.io/eu/me-foto.jpg",
+  "jobTitle":"Colorista, montador, operador de câmera, fotógrafo e ilustrador",
+  "description":"Profissional de audiovisual do extremo sul de São Paulo: pós-produção, color grading, montagem, operação de câmera, fotografia e ilustração cartoon.",
+  "email":"mailto:kifita.prod@gmail.com","telephone":"+55 11 96738-8424",
+  "address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},
+  "knowsLanguage":["pt-BR","en","es"],
+  "knowsAbout":["Color grading","Montagem de vídeo","Operação de câmera","Fotografia","Ilustração cartoon","Pós-produção","Motion com IA"],
+  "alumniOf":[{"@type":"EducationalOrganization","name":"Instituto Criar"},{"@type":"EducationalOrganization","name":"Instituto KondZilla"},{"@type":"EducationalOrganization","name":"Casa Locomotiva"}],
+  "sameAs":["https://www.instagram.com/loopim._/","https://www.instagram.com/focoerrado_/","https://www.behance.net/histrizdrog","https://www.behance.net/focoerrado"]},
+ {"@type":"ProfessionalService","name":"Kifita · audiovisual e ilustração","url":"https://loopmen-aqui.github.io/kifita.github.io/","founder":{"@id":"https://loopmen-aqui.github.io/kifita.github.io/#joao"},"image":"https://loopmen-aqui.github.io/kifita.github.io/og.jpg",
+  "areaServed":["São Paulo","Brasil","Remoto"],"priceRange":"$$",
+  "address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},
+  "serviceType":["Color grading","Montagem de vídeo","Operação de câmera","Fotografia de eventos","Ilustração","Identidade visual"]}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Cormorant+Garamond:ital,wght@1,600&family=DM+Mono:wght@400;500&family=Kaushan+Script&family=Poppins:wght@400;500;600&display=swap">
@@ -51,8 +76,9 @@
   --gut-r:max(16px, env(safe-area-inset-right, 0px));
   color-scheme:light;
 }
-:root[data-pal="azul"]{--cobalt:#1442C0;--mat:#1442C0;--mat-deep:#0A2A7E;--deep:6,22,80;--red:#E0262C;--pink:#FF3B3B;--acc:#FF3B3B;--acc-ink:#FFFFFF}
+:root[data-pal="azul"]{--cobalt:#1442C0;--mat:#1442C0;--mat-deep:#0A2A7E;--deep:6,22,80;--red:#C81E24;--pink:#FF3B3B;--acc:#FF3B3B;--acc-ink:#FFFFFF}
 :root[data-pal="pb"]{--cobalt:#121317;--mat:#121317;--mat-deep:#000000;--deep:0,0,0;--red:#121317;--pink:#121317;--acc:#8E8F98;--acc-ink:#FFFFFF}
+[data-pal="pb"] .sala,[data-pal="pb"] #p-bloqueio-criativo{--pink:#E4E5EA;--red:#E4E5EA}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:hidden}
@@ -236,6 +262,7 @@ p{margin:0}
 .course h3{font-family:var(--f-body);font-weight:600;font-size:19px;line-height:1.25}
 .course .where{color:var(--ink-soft)}
 .course--now{background:#FFE15A}
+.course--now .when{color:#A3181E}
 .now-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px;animation:em-blink 1.2s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){.now-dot{animation:none}}
 .hours{margin-top:10px}
@@ -306,7 +333,7 @@ p{margin:0}
 .brief__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px}
 .brief__out{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn-wa,.btn-mail{font:600 16px var(--f-body);padding:13px 22px;border-radius:999px;border:0;cursor:pointer}
-.btn-wa{background:#1FAF55;color:#fff}
+.btn-wa{background:#0E7A3E;color:#fff}
 .btn-mail{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .btn-wa:hover,.btn-mail:hover{transform:translateY(-2px)}
 .brief__hint{font-size:14px;color:var(--ink-soft)}
@@ -383,7 +410,7 @@ p{margin:0}
 .em-logo img.sh{position:absolute;inset:0;transform:translateZ(-10px) translate(10px,12px);filter:brightness(0) drop-shadow(0 0 0 var(--emr));opacity:.9}
 .em-logo img.sh{filter:brightness(0) saturate(100%) invert(19%) sepia(93%) saturate(4800%) hue-rotate(352deg) brightness(95%)}
 @keyframes em-bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
-.em-eye{color:var(--emr)}
+.em-eye{color:#FF5459}
 .em h3{font-size:clamp(40px,6vw,78px);color:#fff;text-shadow:4px 5px 0 rgba(227,38,43,.55);margin-top:12px}
 .em-copy{display:flex;flex-direction:column;gap:14px;min-width:0}
 .em-copy p{color:#BDBDC2;max-width:56ch}
@@ -407,7 +434,7 @@ p{margin:0}
 .hang .garm img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .hang .ptag{position:absolute;right:-10px;top:70px;transform-origin:50% 0;transform:rotate(8deg);background:#F3EBD9;color:#141414;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.04em;line-height:1.35;padding:6px 8px 7px;border-radius:2px 2px 6px 6px;box-shadow:2px 3px 0 rgba(0,0,0,.45);white-space:nowrap}
 .hang .ptag::before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:12px;background:#d9d2c1}
-.hang .ptag b{display:block;color:var(--emr);font-weight:500}
+.hang .ptag b{display:block;color:#B81B20;font-weight:500}
 .rack-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
 .rack-foot .mono{color:#9a9aa1}
 #rack-tag{color:#fff;font-size:14px}
@@ -756,7 +783,7 @@ p{margin:0}
 .ig{position:relative;isolation:isolate;padding-block:110px;background:#FFF6EC;color:var(--ink);overflow:hidden}
 .ig::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(50% 40% at 0% 0%,rgba(255,79,147,.22),transparent 70%),radial-gradient(45% 40% at 100% 20%,rgba(255,170,40,.22),transparent 70%),radial-gradient(40% 40% at 60% 100%,rgba(91,92,242,.16),transparent 70%)}
 .ig__top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
-.ig__eye{color:#E1306C}
+.ig__eye{color:#C21E58}
 .ig__h{font-size:clamp(54px,8vw,116px);color:var(--ink);text-shadow:5px 6px 0 #FF4F93;margin-top:8px}
 .ig__bio{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .ig__bio li{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
@@ -790,7 +817,7 @@ p{margin:0}
 .ig__ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;display:block}
 .ig__drop{background:#FFE15A}
 .ig__drop .ig__tag{color:#B4006A}
-.ig__stamp{position:absolute;right:22px;top:20px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;font:400 20px/1 var(--f-display);color:#fff;background:#E1306C;transform:rotate(12deg);box-shadow:0 0 0 4px #FFE15A,0 0 0 6px #E1306C;animation:ig-pulse 2.4s ease-in-out infinite}
+.ig__stamp{position:absolute;right:22px;top:20px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;font:400 20px/1 var(--f-display);color:#fff;background:#C21E58;transform:rotate(12deg);box-shadow:0 0 0 4px #FFE15A,0 0 0 6px #C21E58;animation:ig-pulse 2.4s ease-in-out infinite}
 @keyframes ig-pulse{50%{transform:rotate(12deg) scale(1.07)}}
 .ig__pile{position:relative;height:300px;margin:4px 0 8px}
 .ig__pile img{position:absolute;left:var(--x);top:var(--y);width:34%;max-width:150px;max-height:52%;object-fit:contain;height:auto;transform:rotate(var(--r));filter:drop-shadow(4px 6px 0 rgba(26,27,38,.28));transition:transform .3s}
@@ -835,7 +862,7 @@ p{margin:0}
 .ft__p span{display:block;background:#F7F2EA;padding:8px 8px 26px;box-shadow:0 22px 40px -18px rgba(0,0,0,.9)}
 .ft__p img{display:block;width:100%;height:auto;filter:grayscale(1) brightness(2.4) contrast(.35);transition:filter 2.2s ease var(--dev,0s)}
 .ft.dev .ft__p img{filter:none}
-.ft__p b{position:absolute;left:10px;bottom:6px;font:500 11px var(--f-mono);letter-spacing:.08em;color:#6b625c}
+.ft__p b{position:absolute;left:10px;bottom:6px;font:500 11px var(--f-mono);letter-spacing:.08em;color:#958A83}
 .ft__p:focus-visible span{outline:3px solid #FF5A4E;outline-offset:3px}
 @keyframes ft-sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 /* na mesa de edição */
@@ -978,7 +1005,7 @@ p{margin:0}
 .sr-star{position:absolute;width:var(--s);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4l13 31 33 3-25 22 8 33-29-18-29 18 8-33L4 38l33-3z' fill='%23520A1C'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(var(--r));opacity:.9}
 
 /* SHAKE80: VHS anos 80, rosa e roxo, título cromado */
-#p-shake80{--th-bg:linear-gradient(160deg,#2E0F45 0%,#7A1E6C 55%,#D13C86 100%);--th-ink:#FFF0F8;--th-h:#FFE45C;--th-acc:#4FE3FF;--th-soft:#F7D6EA;--th-font:"Anton","Arial Narrow",Impact,sans-serif;
+#p-shake80{--th-bg:linear-gradient(160deg,#2E0F45 0%,#7A1E6C 55%,#A12A69 100%);--th-ink:#FFF0F8;--th-h:#FFE45C;--th-acc:#4FE3FF;--th-soft:#F7D6EA;--th-font:"Anton","Arial Narrow",Impact,sans-serif;
   --th-pat:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 4px)}
 #p-shake80 .p-text h3{text-transform:uppercase;font-style:italic;font-size:clamp(60px,7.4vw,108px);line-height:.9;letter-spacing:.01em;text-shadow:3px 3px 0 #4FE3FF,-3px -2px 0 #FF2E88;transform:skewX(-6deg)}
 .vhs-osd{position:absolute;left:clamp(16px,2.4vw,34px);right:clamp(16px,2.4vw,34px);top:clamp(10px,1.6vw,22px);display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.85);text-shadow:2px 0 0 rgba(255,46,136,.7),-2px 0 0 rgba(79,227,255,.7)}
@@ -1045,7 +1072,7 @@ p{margin:0}
 .hm__tl img{display:block;width:100%;height:auto}
 .hm__tl p{margin:0;color:#9FB3BA;font-size:15px}
 .hm__tick{display:flex;margin:clamp(28px,4vw,48px) calc(-1*clamp(22px,3.6vw,48px)) calc(-1*clamp(22px,3.6vw,48px));background:#4FD8F0;color:#050708;overflow:hidden;white-space:nowrap}
-.hm__tick b{flex:none;padding:10px 16px;background:#FF2E5A;color:#fff;font:400 15px "Anton",Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;position:relative;z-index:1}
+.hm__tick b{flex:none;padding:10px 16px;background:#D11F47;color:#fff;font:400 15px "Anton",Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;position:relative;z-index:1}
 .hm__tk{display:flex;flex:none;animation:hm-tick 45s linear infinite}
 .hm__tk span{flex:none;padding:10px 0;font:400 15px "Anton",Impact,sans-serif;letter-spacing:.08em}
 @keyframes hm-tick{to{transform:translateX(-50%)}}
@@ -1132,7 +1159,7 @@ p{margin:0}
 .th-deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
 
 /* Cidade Errante: tijolo e cor quente */
-#p-cidade-errante{--th-bg:#F1DCCB;--th-ink:#3A1E14;--th-h:#A63A1F;--th-acc:#1D6E74;--th-soft:#5B3A2C;
+#p-cidade-errante{--th-bg:#F1DCCB;--th-ink:#3A1E14;--th-h:#A63A1F;--th-acc:#185F64;--th-soft:#5B3A2C;
   --th-pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cg fill='none' stroke='%23DDB49C' stroke-width='2'%3E%3Cpath d='M0 1h80M0 21h80M1 1v20M41 21v20'/%3E%3C/g%3E%3C/svg%3E");--th-pat-o:.8}
 #p-cidade-errante .p-text h3{text-shadow:4px 4px 0 rgba(29,110,116,.35)}
 
@@ -1147,7 +1174,7 @@ p{margin:0}
 .am-ruler{position:absolute;left:clamp(8px,1.4vw,20px);top:12%;bottom:8%;width:18px;border-left:1.5px solid rgba(233,225,210,.3);background:repeating-linear-gradient(180deg,rgba(233,225,210,.35) 0 1.5px,transparent 1.5px 24px);background-size:8px 100%;background-repeat:no-repeat}
 
 /* Cerveja Serta: verde garrafa, bolhas subindo, letra de rótulo */
-#p-serta{--th-bg:linear-gradient(160deg,#0B4D33 0%,#18794B 58%,#3FAE6E 100%);--th-ink:#F1F7EE;--th-h:#FFFFFF;--th-acc:#D4F58A;--th-soft:#D7EBDD;--th-font:"Kaushan Script",cursive}
+#p-serta{--th-bg:linear-gradient(160deg,#0B4D33 0%,#17704A 58%,#1C7346 100%);--th-ink:#F1F7EE;--th-h:#FFFFFF;--th-acc:#D4F58A;--th-soft:#D7EBDD;--th-font:"Kaushan Script",cursive}
 #p-serta .p-text h3{font-size:clamp(52px,6.4vw,90px);text-shadow:4px 4px 0 #083A25;line-height:1}
 .sb-bub i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(255,255,255,.05) 60%);animation:sb-up var(--d) linear var(--dl) infinite;opacity:0}
 @keyframes sb-up{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}90%{opacity:.6}100%{transform:translate(var(--sx),calc(-1 * var(--hh,900px)));opacity:0}}
@@ -1670,7 +1697,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
       <p>Filmes, documentário, videoclipe e still. Trabalho na pós-produção e no set, do primeiro take à capa do projeto.</p>
       <a class="cta" href="#projetos">Ver projetos <i></i></a>
       <div class="sala-stats">
-        <div><b>8</b><span>projetos no portfólio</span></div>
+        <div><b id="proj-count">13</b><span>projetos no portfólio</span></div>
         <div><b>180h</b><span>Audiovisual KondZilla</span></div>
         <div><b>24h</b><span>filme na Noite de Kino</span></div>
       </div>
@@ -2045,7 +2072,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
   <div class="wrap">
     <div class="bc-head">
       <div>
-        <span class="mono">12 / 12 · Making of · 30 e 31 out 2025</span>
+        <span class="mono"><span id="bc-num">13 / 13</span> · Making of · 30 e 31 out 2025</span>
         <h2 class="cut" id="bc-t" data-cut>Bloqueio Criativo</h2>
       </div>
       <div class="bc-text">
@@ -2136,7 +2163,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
       <span class="lz__tip">Clique: fundo claro ou escuro</span>
     </button>
     <div class="lz__bento">
-      <figure class="lz__b lz__b--tall"><img src="behance/lambuza-4.webp" alt="Sacola de entrega Lambuza, preta e laranja, com o personagem" loading="lazy"></figure>
+      <figure class="lz__b lz__b--tall"><img src="behance/lambuza-4.jpg" alt="Sacola de entrega Lambuza, preta e laranja, com o personagem" loading="lazy"></figure>
       <figure class="lz__b"><img src="behance/lambuza-5.webp" alt="Caixas e embalagens Lambuza com hambúrguer" loading="lazy"></figure>
       <figure class="lz__b"><img src="behance/lambuza-6.webp" alt="Copos Lambuza laranja e pretos" loading="lazy"></figure>
       <figure class="lz__b lz__b--wide"><img src="behance/lambuza-3.webp" alt="Hambúrguer embrulhado no papel com o logo Lambuza" loading="lazy"></figure>
@@ -2699,6 +2726,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
      extra:{img:'../lowparking/f08-p.jpg', alt:'Opala laranja com faixas pretas no estacionamento do encontro'}}
   ];
 
+  { const pc=document.getElementById('proj-count'); if(pc) pc.textContent=P.length+1; const bn=document.getElementById('bc-num'); if(bn) bn.textContent=(P.length+1)+' / '+(P.length+1); }
   /* ---------- render dos projetos ---------- */
   const list = document.getElementById('projects');
   P.forEach((p,i)=>{
@@ -3051,12 +3079,13 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     f.querySelectorAll('.chips').forEach(g=>{ const multi=g.dataset.multi; g.querySelectorAll('button').forEach(b=>{ b.setAttribute('aria-pressed','false');
       b.addEventListener('click',()=>{ if(!multi) g.querySelectorAll('button').forEach(x=>{ if(x!==b) x.setAttribute('aria-pressed','false'); }); b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true'); }); }); });
     const pick=n=>[...f.querySelectorAll('.chips[data-name="'+n+'"] [aria-pressed="true"]')].map(b=>b.textContent);
-    const en=()=>(document.documentElement.lang||'').startsWith('en');
+    const lg=()=>{ const l=document.documentElement.lang||''; return l.startsWith('en')?'en':l.startsWith('es')?'es':'pt'; };
+    const tx=(pt,en,es)=>({pt,en,es})[lg()];
     function msg(){
       const nome=document.getElementById('b-nome').value.trim(), prazo=document.getElementById('b-prazo').value, desc=document.getElementById('b-desc').value.trim();
       const s=pick('servico'), t=pick('tipo'), v=pick('verba');
-      const dt=prazo?new Date(prazo+'T12:00').toLocaleDateString(en()?'en-GB':'pt-BR'):'';
-      const L=en()?['Hi João! I found your portfolio and I have a project.','Name','I need','Project type','Budget','Deadline','Details']:['Oi, João! Vi o seu portfólio e tenho um projeto.','Nome','Preciso de','Tipo de projeto','Verba','Prazo','Detalhes'];
+      const dt=prazo?new Date(prazo+'T12:00').toLocaleDateString(tx('pt-BR','en-GB','es-ES')):'';
+      const L=tx(['Oi, João! Vi o seu portfólio e tenho um projeto.','Nome','Preciso de','Tipo de projeto','Verba','Prazo','Detalhes'],['Hi João! I found your portfolio and I have a project.','Name','I need','Project type','Budget','Deadline','Details'],['¡Hola, João! Vi tu portafolio y tengo un proyecto.','Nombre','Necesito','Tipo de proyecto','Presupuesto','Plazo','Detalles']);
       const out=[L[0],''];
       if(nome) out.push('• '+L[1]+': '+nome); if(s.length) out.push('• '+L[2]+': '+s.join(', ')); if(t.length) out.push('• '+L[3]+': '+t[0]);
       if(v.length) out.push('• '+L[4]+': '+v[0]); if(dt) out.push('• '+L[5]+': '+dt); if(desc) out.push('', L[6]+': '+desc);
@@ -3064,17 +3093,17 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     }
     const hint=document.getElementById('b-hint');
     function enviar(kind){
-      const m=msg(); if(m.vazio){ hint.textContent=en()?'Pick at least what you need, or write a few words about it.':'Escolha pelo menos o que você precisa ou escreva um pouco sobre o projeto.'; return; }
+      const m=msg(); if(m.vazio){ hint.textContent=tx('Escolha pelo menos o que você precisa ou escreva um pouco sobre o projeto.','Pick at least what you need, or write a few words about it.','Elige al menos lo que necesitas o escribe un poco sobre el proyecto.'); return; }
       hint.textContent='';
       ev(kind==='wa'?'pediu_orcamento_whatsapp':'pediu_orcamento_email');
       if(kind==='wa') window.open('https://wa.me/5511967388424?text='+encodeURIComponent(m.txt),'_blank','noopener');
-      else location.href='mailto:kifita.prod@gmail.com?subject='+encodeURIComponent(en()?'Project quote':'Orçamento de projeto')+'&body='+encodeURIComponent(m.txt);
+      else location.href='mailto:kifita.prod@gmail.com?subject='+encodeURIComponent(tx('Orçamento de projeto','Project quote','Presupuesto de proyecto'))+'&body='+encodeURIComponent(m.txt);
     }
     document.getElementById('b-wa').addEventListener('click',()=>enviar('wa'));
     document.getElementById('b-mail').addEventListener('click',()=>enviar('mail'));
     const sh=document.getElementById('share');
-    if(sh) sh.addEventListener('click',async()=>{ const data={title:'João Vitor · Kifita',text:en()?'Portfolio: post-production, camera, photography and illustration.':'Portfólio: pós-produção, câmera, fotografia e ilustração.',url:'https://loopmen-aqui.github.io/kifita.github.io/?ref=compartilhado'};
-      try{ if(navigator.share){ await navigator.share(data); return; } await navigator.clipboard.writeText(data.url); const o=sh.lastChild.textContent; sh.lastChild.textContent=en()?'Link copied!':'Link copiado!'; setTimeout(()=>sh.lastChild.textContent=o,1600); }catch(e){} });
+    if(sh) sh.addEventListener('click',async()=>{ const data={title:'João Vitor · Kifita',text:tx('Portfólio: pós-produção, câmera, fotografia e ilustração.','Portfolio: post-production, camera, photography and illustration.','Portafolio: posproducción, cámara, fotografía e ilustración.'),url:'https://loopmen-aqui.github.io/kifita.github.io/'+({pt:'',en:'en/',es:'es/'})[lg()]+'?ref=compartilhado'};
+      try{ if(navigator.share){ await navigator.share(data); return; } await navigator.clipboard.writeText(data.url); const o=sh.lastChild.textContent; sh.lastChild.textContent=tx('Link copiado!','Link copied!','¡Enlace copiado!'); setTimeout(()=>sh.lastChild.textContent=o,1600); }catch(e){} });
   })();
 
   /* ---------- Paleta do site: roxo + amarelo, azul + vermelho, preto + branco ---------- */

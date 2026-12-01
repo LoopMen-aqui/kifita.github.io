@@ -936,6 +936,7 @@
     lang=l; document.documentElement.lang= l==='pt'?'pt-BR':l;
     document.querySelectorAll('[data-cut]').forEach(recut);
     walk(document.body);
+    const cn=document.getElementById('canon'); if(cn){ const base=cn.href.split('?')[0]; cn.href= l==='pt'?base:base+'?lang='+l; }
     document.title=META[l].title; const md=document.querySelector('meta[name=description]'); if(md&&META[l].desc) md.content=META[l].desc;
     document.querySelectorAll('.lang-switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false'));
     try{ localStorage.setItem('kifita-lang',l); }catch(e){}

@@ -431,6 +431,8 @@
     'Ilustrador, audiovisual, graffiti, câmera, cor, montagem, lettering e sticker':'Illustrator, audiovisual, graffiti, camera, color, editing, lettering and sticker',
     /* títulos recortados */
     'Opa, me chamo João Vítor':"Hey, I'm João Vítor",
+    'Videomaker':'Videographer','Edição e color grading':'Video editing & color grading',
+    'Showreel 2026 · 48 s':'Showreel 2026 · 48 s','Do set à':'From set to','cor':'color',', em 48 segundos':', in 48 seconds','Cor, montagem, câmera e fotografia de projetos reais: Cidade Errante, Uma História da Mídia, Existe Moda em SP?, Cidade Vertical e mais.':'Color, editing, camera and photography from real projects: Cidade Errante, Uma História da Mídia, Existe Moda em SP?, Cidade Vertical and more.','Showreel de João Vitor: trechos de cor, montagem, câmera e fotografia':"João Vitor's showreel: clips of color, editing, camera and photography",'Reel · sem som':'Reel · no sound','Pausar':'Pause','Tela cheia ⤢':'Fullscreen ⤢','Assistir ▶':'Watch ▶',
     /* uma história da mídia */
     'Documentário de Luís Nassif sobre um século de imprensa brasileira e sobre quem controla a notícia no país, com jornalistas, professores e pesquisadores. Fiz a cor do filme e ajudei na montagem do trailer.':"Luís Nassif's documentary about a century of the Brazilian press and who controls the news in the country, with journalists, professors and researchers. I color graded the film and helped edit the trailer.",
     'Assistente de montagem do trailer':'Trailer assistant editor',
@@ -834,6 +836,8 @@
     'Adesivo LM Cromado':'Sticker LM Cromado','Adesivo Óculos Vermelhos':'Sticker Gafas Rojas',
     'Ilustrador, audiovisual, graffiti, câmera, cor, montagem, lettering e sticker':'Ilustrador, audiovisual, graffiti, cámara, color, edición, lettering y sticker',
     'Opa, me chamo João Vítor':'Hola, me llamo João Vítor',
+    'Videomaker':'Videógrafo','Edição e color grading':'Edición y color grading',
+    'Do set à':'Del set al','cor':'color',', em 48 segundos':', en 48 segundos','Cor, montagem, câmera e fotografia de projetos reais: Cidade Errante, Uma História da Mídia, Existe Moda em SP?, Cidade Vertical e mais.':'Color, edición, cámara y fotografía de proyectos reales: Cidade Errante, Uma História da Mídia, Existe Moda em SP?, Cidade Vertical y más.','Showreel de João Vitor: trechos de cor, montagem, câmera e fotografia':'Showreel de João Vitor: fragmentos de color, edición, cámara y fotografía','Reel · sem som':'Reel · sin sonido','Pausar':'Pausar','Tela cheia ⤢':'Pantalla completa ⤢','Assistir ▶':'Ver ▶',
     'Documentário de Luís Nassif sobre um século de imprensa brasileira e sobre quem controla a notícia no país, com jornalistas, professores e pesquisadores. Fiz a cor do filme e ajudei na montagem do trailer.':'Documental de Luís Nassif sobre un siglo de prensa brasileña y sobre quién controla la noticia en el país, con periodistas, profesores e investigadores. Hice el color de la película y ayudé en la edición del tráiler.',
     'Assistente de montagem do trailer':'Asistente de edición del tráiler',
     'Título Uma História da Mídia, por Luís Nassif, em letras azuis brilhantes com linhas de TV':'El título Uma História da Mídia, de Luís Nassif, en letras azules brillantes con líneas de TV',
@@ -930,8 +934,8 @@
         s.style.setProperty('--r',((rnd()-.5)*12).toFixed(1)+'deg'); s.style.setProperty('--y',((rnd()-.5)*6).toFixed(1)+'px'); w.appendChild(s); });
       el.appendChild(w); });
   }
-  const META={pt:{title:document.title, desc:(document.querySelector('meta[name=description]')||{}).content}, en:{title:'João Vitor · Kifita', desc:'Portfolio of João Vitor Alves (Kifita): post-production, color grading, camera operation, photography and illustration. Far south of São Paulo, Brazil.'},
-    es:{title:'João Vitor · Kifita', desc:'Portafolio de João Vitor Alves (Kifita): posproducción, color grading, operación de cámara, fotografía e ilustración. Extremo sur de São Paulo, Brasil.'}};
+  const META={pt:{title:document.title, desc:(document.querySelector('meta[name=description]')||{}).content}, en:{title:'João Vitor (Kifita) · Freelance video editor & colorist, São Paulo', desc:'Freelance video editor and colorist (color grading) from São Paulo, Brazil, available for remote work. Camera operation, photography and cartoon illustration. See the projects and ask for a quote.'},
+    es:{title:'João Vitor (Kifita) · Editor de video, videógrafo y colorista en São Paulo', desc:'Editor de video, videógrafo y colorista (color grading) en São Paulo, Brasil. Operación de cámara, fotografía e ilustración cartoon. Mira los proyectos y pide un presupuesto.'}};
   function apply(l){
     lang=l; document.documentElement.lang= l==='pt'?'pt-BR':l;
     document.querySelectorAll('[data-cut]').forEach(recut);

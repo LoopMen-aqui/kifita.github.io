@@ -35,24 +35,26 @@
     try{ sessionStorage.setItem('kifita-intro2','1'); }catch(e){}
     const t=T[lang()];
     const SHOTS=[
-      ['historia-midia/c1-depois.jpg','Uma História da Mídia'],
-      ['cidade-errante/frame-2.jpg','Cidade Errante'],
-      ['img/toni/tv-03-t.webp','Mostra Toni Venturi'],
-      ['lowparking/d02-p.jpg','LOWPARKING'],
-      ['fotografia/f05-p.jpg','Foco Errado'],
-      ['img/moda/em-03.webp','Existe Moda em SP?'],
-      ['eu/head-orange.jpg','@loopim._']
+      // [arquivo HD, versões (srcset), arquivo leve para o fundo desfocado, legenda, ponto de foco, sempre emoldurada?]
+      ['intro/hdm-c1-hd.jpg','historia-midia/c1-depois.jpg 1280w, intro/hdm-c1-hd.jpg 1920w','historia-midia/c1-depois.jpg','Uma História da Mídia','30% 30%'],
+      ['cidade-errante/frame-2.jpg','','cidade-errante/frame-2.jpg','Cidade Errante','50% 50%'],
+      ['img/toni/tv-03.webp','img/toni/tv-03-t.webp 439w, img/toni/tv-03.webp 1350w','img/toni/tv-03-t.webp','Mostra Toni Venturi','50% 22%'],
+      ['lowparking/d02.jpg','lowparking/d02-p.jpg 534w, lowparking/d02.jpg 1066w','lowparking/d02-p.jpg','LOWPARKING','50% 55%'],
+      ['fotografia/f05.jpg','fotografia/f05-p.jpg 799w, fotografia/f05.jpg 1365w','fotografia/f05-p.jpg','Foco Errado','45% 30%'],
+      ['img/moda/em-03.webp','','img/moda/em-03.webp','Existe Moda em SP?','50% 28%'],
+      ['eu/head-orange.jpg','','eu/head-orange.jpg','@loopim._','50% 50%',1]
     ];
-    const GRADE=['historia-midia/c3-antes.jpg','historia-midia/c3-depois.jpg'];
+    const GRADE=['historia-midia/c3-antes.jpg 1280w, intro/hdm-c3-antes-hd.jpg 1920w','historia-midia/c3-depois.jpg 1280w, intro/hdm-c3-depois-hd.jpg 1920w'];
+    const SZ='(orientation:portrait) 100vh, 100vw';
     const root=D.createElement('div'); root.className='kf-in';
-    const shots=SHOTS.map((s,i)=>'<figure class="kf-in__shot" data-i="'+i+'"><img src="'+s[0]+'" alt="" decoding="async"></figure>').join('');
+    const shots=SHOTS.map((s,i)=>'<figure class="kf-in__shot'+(s[5]?' fit':'')+'" style="--fp:'+s[4]+';--rot:'+(i%2?1.6:-1.8)+'deg"><img class="kf-in__bg" src="'+s[2]+'" alt=""><img class="kf-in__fg" src="'+s[0]+'"'+(s[1]?' srcset="'+s[1]+'" sizes="'+SZ+'"':'')+' alt="" decoding="async"></figure>').join('');
     const word='KIFITA'.split('').map((c,i)=>'<span style="--i:'+i+';--r:'+[-7,5,-3,8,-5,6][i]+'deg">'+c+'</span>').join('');
     // trilhas da timeline: blocos que o cursor vai "gravando"
     const v1=SHOTS.map((s,i)=>'<i style="left:'+(3+i*4.9).toFixed(1)+'%;width:4.6%"></i>').join('')+'<i class="g" style="left:37.6%;width:26%"></i><i class="k" style="left:64%;width:33%"></i>';
     root.innerHTML=
       '<div class="kf-in__all">'+
         '<div class="kf-in__stage" aria-hidden="true">'+shots+
-          '<div class="kf-in__grade"><img src="'+GRADE[0]+'" alt=""><div class="kf-in__after"><img src="'+GRADE[1]+'" alt=""></div><i class="kf-in__wipe"></i>'+
+          '<div class="kf-in__grade"><img src="historia-midia/c3-antes.jpg" srcset="'+GRADE[0]+'" sizes="'+SZ+'" alt=""><div class="kf-in__after"><img src="historia-midia/c3-depois.jpg" srcset="'+GRADE[1]+'" sizes="'+SZ+'" alt=""></div><i class="kf-in__wipe"></i>'+
             '<span class="kf-in__gl kf-in__gl--a">'+t.before+'</span><span class="kf-in__gl kf-in__gl--b">'+t.after+'</span></div>'+
           '<div class="kf-in__title mat"><div class="kf-in__word">'+word+'</div><p class="kf-in__tag">'+t.tag+'</p><p class="kf-in__roles">'+t.roles+'</p></div>'+
         '</div>'+
@@ -65,7 +67,7 @@
     D.body.appendChild(root); H.classList.add('intro-lock'); H.classList.remove('intro-pending');
     const all=root.querySelector('.kf-in__all'), tcEl=root.querySelector('.kf-in__tc'), clip=root.querySelector('.kf-in__clip');
     const shotEls=[...root.querySelectorAll('.kf-in__shot')], grade=root.querySelector('.kf-in__grade'), title=root.querySelector('.kf-in__title');
-    const ok=shotEls.map(f=>{ const im=f.querySelector('img'); return ()=>im.complete&&im.naturalWidth>0; });
+    const ok=shotEls.map(f=>{ const im=f.querySelector('.kf-in__fg'); return ()=>im.complete&&im.naturalWidth>0; });
     let done=false, exiting=false; const timers=[];
     const at=(ms,fn)=>timers.push(setTimeout(()=>{ if(!done) fn(); },ms));
     const t0=performance.now();
@@ -73,8 +75,13 @@
 
     // cortes rápidos
     let cur=null;
+    const stage=root.querySelector('.kf-in__stage');
+    // foto muito diferente do formato da tela (vertical no computador, horizontal no celular): vira cópia emoldurada sobre fundo desfocado
+    function frame(f,i){ const im=f.querySelector('.kf-in__fg'), sw=stage.clientWidth, sh=stage.clientHeight, r=im.naturalWidth/im.naturalHeight, sr=sw/sh;
+      const fit=SHOTS[i][5]||Math.max(r/sr,sr/r)>1.4; f.classList.toggle('fit',fit);
+      if(fit){ const k=Math.min(sw*.86/r, sh*.82); im.style.height=k.toFixed(0)+'px'; im.style.width=(k*r).toFixed(0)+'px'; } else { im.style.height=im.style.width=''; } }
     function show(el,label){ if(cur&&cur!==el) cur.classList.remove('on'); if(el){ el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); } cur=el; clip.textContent=label||''; }
-    SHOTS.forEach((s,i)=>at(140+i*185,()=>{ if(ok[i]()) show(shotEls[i],'A001_C0'+pad(i+1)+' · '+s[1]); }));
+    SHOTS.forEach((s,i)=>at(140+i*185,()=>{ if(ok[i]()){ frame(shotEls[i],i); show(shotEls[i],'A001_C0'+pad(i+1)+' · '+s[3]); } }));
     // color grading
     at(1480,()=>{ show(grade,t.grade+' · Uma História da Mídia'); root.classList.add('is-grade'); });
     // mesa de corte + KIFITA

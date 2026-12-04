@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#4A22B5">
 <script>try{var kp=localStorage.getItem('kifita-pal');if(kp==='azul'||kp==='pb')document.documentElement.setAttribute('data-pal',kp);}catch(e){}</script>
-<script>/* abertura (intro.js): decide cedo para não piscar o site antes */try{(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('hero-wait');setTimeout(function(){h.classList.remove('hero-wait')},7000);var f=/[?&]intro\b/.test(location.search),s=null;try{s=sessionStorage.getItem('kifita-intro2')}catch(e){}if(f||(!location.hash&&s!=='1')){h.classList.add('intro-pending');setTimeout(function(){h.classList.remove('intro-pending')},4000)}})(document.documentElement)}catch(e){}</script>
+<script>/* abertura (intro.js): decide cedo para não piscar o site antes */try{(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('hero-wait');setTimeout(function(){h.classList.remove('hero-wait')},7000);var f=/[?&]intro/.test(location.search),s=null;try{s=sessionStorage.getItem('kifita-intro2')}catch(e){}if(f||(!location.hash&&s!=='1')){h.classList.add('intro-pending');[['historia-midia/c1-depois.jpg 1280w, intro/hdm-c1-hd.jpg 1920w'],['cidade-errante/frame-2.jpg'],['historia-midia/c3-antes.jpg 1280w, intro/hdm-c3-antes-hd.jpg 1920w'],['historia-midia/c3-depois.jpg 1280w, intro/hdm-c3-depois-hd.jpg 1920w']].forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as='image';if(/ \d+w/.test(u[0])){l.setAttribute('imagesrcset',u[0]);l.setAttribute('imagesizes','(orientation:portrait) 100vh, 100vw')}else l.href=u[0];document.head.appendChild(l)});setTimeout(function(){h.classList.remove('intro-pending')},4000)}})(document.documentElement)}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kifita">
 <meta property="og:title" content="João Vitor (Kifita) · Videomaker, editor de vídeo e colorista">
@@ -1342,10 +1342,18 @@ html.intro-pending::after{content:"";position:fixed;inset:0;z-index:299;backgrou
 .kf-in__stage{position:absolute;left:0;right:0;top:var(--bar);bottom:var(--bar);overflow:hidden;background:#000}
 .kf-in__shot,.kf-in__grade,.kf-in__title{position:absolute;inset:0;margin:0;visibility:hidden}
 .kf-in__shot.on,.kf-in__grade.on,.kf-in__title.on{visibility:visible}
-.kf-in__shot img,.kf-in__grade img{width:100%;height:100%;object-fit:cover}
-.kf-in__shot.on img{animation:kfPush .5s cubic-bezier(.2,.7,.2,1) both}
+.kf-in__grade img{width:100%;height:100%;object-fit:cover;object-position:62% 20%}
+.kf-in__shot img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:var(--fp,50% 50%)}
+.kf-in__bg{display:none}
+.kf-in__shot.on .kf-in__fg{animation:kfPush .5s cubic-bezier(.2,.7,.2,1) both}
+.kf-in__shot.fit .kf-in__bg{display:block;filter:blur(28px) brightness(.45) saturate(1.4);transform:scale(1.25)}
+.kf-in__shot.fit .kf-in__fg{left:50%;top:50%;object-fit:cover;box-sizing:content-box;border:clamp(5px,.8vw,10px) solid var(--cream);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.8);transform:translate(-50%,-50%) rotate(var(--rot,-1.5deg))}
+.kf-in__shot.fit.on .kf-in__fg{animation:kfPrint .45s cubic-bezier(.2,1.4,.4,1) both}
+.kf-in__shot.fit.on .kf-in__bg{animation:kfPush .6s ease-out both}
+@keyframes kfPrint{from{transform:translate(-50%,-40%) rotate(calc(var(--rot) * -3)) scale(1.1)}to{transform:translate(-50%,-50%) rotate(var(--rot))}}
 .kf-in__shot.on::after{content:"";position:absolute;inset:0;background:#fff;animation:kfFlash .16s ease-out both}
-@keyframes kfPush{from{transform:scale(1.16) translateX(-1.5%)}to{transform:scale(1.03)}}
+@keyframes kfPush{from{transform:scale(1.07) translateX(-1%)}to{transform:none}}
 @keyframes kfFlash{0%{opacity:.3}100%{opacity:0}}
 /* grading: o "depois" entra por uma linha que varre a imagem */
 .kf-in__after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--w,100%))}

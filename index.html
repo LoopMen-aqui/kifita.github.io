@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#4A22B5">
 <script>try{var kp=localStorage.getItem('kifita-pal');if(kp==='azul'||kp==='pb')document.documentElement.setAttribute('data-pal',kp);}catch(e){}</script>
+<script>/* abertura (intro.js): decide cedo para não piscar o site antes */try{(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('hero-wait');setTimeout(function(){h.classList.remove('hero-wait')},7000);var f=/[?&]intro\b/.test(location.search),s=null;try{s=sessionStorage.getItem('kifita-intro2')}catch(e){}if(f||(!location.hash&&s!=='1')){h.classList.add('intro-pending');setTimeout(function(){h.classList.remove('intro-pending')},4000)}})(document.documentElement)}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kifita">
 <meta property="og:title" content="João Vitor (Kifita) · Videomaker, editor de vídeo e colorista">
@@ -1329,6 +1330,110 @@ p{margin:0}
   background:transparent;color:#F2F1EC;border:1.5px solid rgba(242,241,236,.5);border-radius:999px;padding:9px 16px;cursor:pointer;z-index:2}
 .intro__skip:hover{background:#F2F1EC;color:#07080E}
 html.intro-lock,html.intro-lock body{overflow:hidden}
+
+/* ===== ABERTURA "ILHA DE EDIÇÃO" (intro.js · dez/2026) ===== */
+html.intro-pending::after{content:"";position:fixed;inset:0;z-index:299;background:#07080E}
+.kf-in{position:fixed;inset:0;z-index:300;color:#F2F1EC;cursor:pointer;--ph:0;--bar:clamp(52px,9vh,84px)}
+.kf-in__all{position:absolute;inset:0;background:#07080E;overflow:hidden;transition:transform .75s cubic-bezier(.8,0,.15,1)}
+.kf-in__all--a{clip-path:inset(0 0 50% 0)}
+.kf-in__all--b{clip-path:inset(50% 0 0 0)}
+.kf-in.is-open .kf-in__all--a{transform:translateY(-52%)}
+.kf-in.is-open .kf-in__all--b{transform:translateY(52%)}
+.kf-in__stage{position:absolute;left:0;right:0;top:var(--bar);bottom:var(--bar);overflow:hidden;background:#000}
+.kf-in__shot,.kf-in__grade,.kf-in__title{position:absolute;inset:0;margin:0;visibility:hidden}
+.kf-in__shot.on,.kf-in__grade.on,.kf-in__title.on{visibility:visible}
+.kf-in__shot img,.kf-in__grade img{width:100%;height:100%;object-fit:cover}
+.kf-in__shot.on img{animation:kfPush .5s cubic-bezier(.2,.7,.2,1) both}
+.kf-in__shot.on::after{content:"";position:absolute;inset:0;background:#fff;animation:kfFlash .16s ease-out both}
+@keyframes kfPush{from{transform:scale(1.16) translateX(-1.5%)}to{transform:scale(1.03)}}
+@keyframes kfFlash{0%{opacity:.3}100%{opacity:0}}
+/* grading: o "depois" entra por uma linha que varre a imagem */
+.kf-in__after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--w,100%))}
+.kf-in__grade>img{filter:saturate(.35) contrast(.78) brightness(1.08)}
+.kf-in__wipe{position:absolute;top:0;bottom:0;left:var(--w,100%);width:3px;margin-left:-1.5px;background:var(--acc);box-shadow:0 0 18px var(--acc)}
+.kf-in.is-grade .kf-in__grade{animation:kfWipe 1s cubic-bezier(.65,0,.35,1) .12s both}
+.kf-in.is-grade .kf-in__after,.kf-in.is-grade .kf-in__wipe{transition:none}
+@property --w{syntax:"<percentage>";inherits:true;initial-value:100%}
+@keyframes kfWipe{from{--w:100%}to{--w:0%}}
+.kf-in__gl{position:absolute;bottom:16px;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:3px}
+.kf-in__gl--a{right:16px;background:rgba(7,8,14,.7);color:#F2F1EC}
+.kf-in__gl--b{left:16px;background:var(--acc);color:var(--acc-ink)}
+/* mesa de corte com o nome */
+.kf-in__title{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.kf-in__word{display:flex;gap:.02em;font-family:var(--f-display);font-size:clamp(72px,17vw,260px);line-height:.9;color:var(--cream)}
+.kf-in__word span{display:block;text-shadow:.04em .05em 0 var(--acc),.075em .09em 0 rgba(var(--deep),.55);opacity:0;transform:rotate(var(--r))}
+.kf-in.is-title .kf-in__word span{animation:kfSlam .42s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(80ms + var(--i) * 85ms)}
+@keyframes kfSlam{from{opacity:0;transform:scale(2.6) rotate(calc(var(--r) * -3))}35%{opacity:1}to{opacity:1;transform:scale(1) rotate(var(--r))}}
+.kf-in__tag{font-family:var(--f-display);font-size:clamp(22px,3.2vw,40px);background:var(--acc);color:var(--acc-ink);padding:.12em .55em .18em;transform:rotate(-2deg);box-shadow:4px 5px 0 rgba(var(--deep),.5);opacity:0}
+.kf-in__roles{max-width:88vw;line-height:1.7;font-family:var(--f-mono);font-size:clamp(11px,1.3vw,14px);letter-spacing:.16em;text-transform:uppercase;opacity:0}
+.kf-in.is-title .kf-in__tag{animation:kfTape .45s cubic-bezier(.2,1.5,.4,1) .72s both}
+.kf-in.is-title .kf-in__roles{animation:kfFade .5s ease .95s both}
+@keyframes kfTape{from{opacity:0;transform:rotate(-2deg) scaleX(0)}to{opacity:1;transform:rotate(-2deg) scaleX(1)}}
+@keyframes kfFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* barras de cinema: HUD em cima, timeline embaixo */
+.kf-in__bar{position:absolute;left:0;right:0;height:var(--bar);display:flex;align-items:center;gap:16px;padding:0 max(18px,env(safe-area-inset-left,0px));font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,241,236,.75)}
+.kf-in__bar--top{top:0}
+.kf-in__bar--bot{bottom:0;padding-right:clamp(130px,16vw,190px)}
+.kf-in__rec{display:inline-flex;align-items:center;gap:7px;color:#F2F1EC}
+.kf-in__rec i{width:9px;height:9px;border-radius:50%;background:#FF3B3B;animation:kfBlink 1s steps(1) infinite}
+@keyframes kfBlink{50%{opacity:.2}}
+.kf-in__tc{margin-left:auto;font-weight:500;font-size:clamp(15px,1.8vw,22px);color:#F2F1EC;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.kf-in__clip{flex:none;width:clamp(120px,22vw,280px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--acc)}
+.kf-in__tl{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.kf-in__tr{display:flex;align-items:center;gap:8px;height:clamp(8px,1.6vh,13px)}
+.kf-in__tr em{font-style:normal;font-size:9px;width:18px;color:rgba(242,241,236,.5)}
+.kf-in__tr div{position:relative;flex:1;height:100%;background:rgba(255,255,255,.06);clip-path:inset(0 calc(100% - var(--ph) * 100%) 0 0)}
+.kf-in__tr i{position:absolute;top:0;bottom:0;border-radius:2px;background:#8C7CF0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.kf-in__tr i:nth-child(even){background:#B4A8FF}
+.kf-in__tr i.g,.kf-in__tr i.a{background:var(--acc)}
+.kf-in__tr i.k{background:var(--cream)}
+.kf-in__tr--a i{background:repeating-linear-gradient(90deg,#3BE0C8 0 2px,transparent 2px 4px)!important;opacity:.75}
+.kf-in__ph{position:absolute;top:-6px;bottom:-6px;left:calc(26px + (100% - 26px) * var(--ph));width:2px;background:#FF3B3B}
+.kf-in__ph::before{content:"";position:absolute;top:-4px;left:-5px;border:6px solid transparent;border-top-color:#FF3B3B}
+/* navalha */
+.kf-in__razor{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:var(--acc);box-shadow:0 0 22px 2px var(--acc);transform:scaleX(0);transform-origin:left;z-index:3}
+.kf-in.is-cut .kf-in__razor{transform:scaleX(1);transition:transform .26s cubic-bezier(.7,0,.3,1)}
+.kf-in.is-open .kf-in__razor{opacity:0;transition:opacity .2s}
+.kf-in__skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc((var(--bar) - 38px) / 2);z-index:4;height:38px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:#F2F1EC;border:1.5px solid rgba(242,241,236,.5);border-radius:999px;padding:0 14px;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.kf-in.kf-still *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+.kf-in__skip:hover,.kf-in__skip:focus-visible{background:#F2F1EC;color:#07080E}
+.kf-in.is-cut .kf-in__skip{opacity:0;pointer-events:none}
+@media (max-width:600px){
+  .kf-in{--bar:clamp(64px,11vh,96px)}
+  .kf-in__file{display:none}
+  .kf-in__gl{bottom:auto;top:14px}
+  .kf-in__bar--bot{flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding-right:max(18px,env(safe-area-inset-right,0px));padding-bottom:4px}
+  .kf-in__clip{width:auto;font-size:11px;padding-right:120px}
+  .kf-in__skip{top:auto;bottom:calc(var(--bar) + 12px);background:rgba(7,8,14,.55)}
+}
+
+/* entrada do topo depois da intro */
+html.hero-wait .hero-in>*,html.hero-wait .watermark,html.hero-wait .nav{opacity:0}
+html.hero-wait .stk{animation-play-state:paused}
+html.intro-lock .kf-cookie,html.intro-pending .kf-cookie{opacity:0!important;pointer-events:none}
+.kf-cookie{transition:opacity .4s .6s}
+html.hero-go .nav{animation:kfFade .6s ease .55s backwards}
+html.hero-go .avatar-btn{animation:kfDrop .75s cubic-bezier(.25,1.5,.45,1) backwards}
+html.hero-go .avatar-tip{animation:kfFade .5s ease 1.3s backwards}
+html.hero-go .hero-name .l{animation:kfLetter .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(180ms + var(--k,0) * 55ms)}
+html.hero-go .hero-roles span{animation:kfChip .5s cubic-bezier(.2,1.6,.4,1) backwards}
+html.hero-go .hero-roles span:nth-child(1){animation-delay:.7s}html.hero-go .hero-roles span:nth-child(2){animation-delay:.78s}html.hero-go .hero-roles span:nth-child(3){animation-delay:.86s}html.hero-go .hero-roles span:nth-child(4){animation-delay:.94s}html.hero-go .hero-roles span:nth-child(5){animation-delay:1.02s}
+html.hero-go .hero-loc{animation:kfFade .6s ease 1.15s backwards}
+html.hero-go .watermark{animation:kfRise 1.1s cubic-bezier(.2,.8,.2,1) .3s backwards}
+@keyframes kfDrop{from{opacity:0;transform:translateY(-60px) rotate(-8deg) scale(.85)}to{opacity:1;transform:none}}
+@keyframes kfLetter{from{opacity:0;transform:translateY(-.7em) scale(1.5) rotate(calc(var(--r,0deg) * -4))}to{opacity:1;transform:rotate(var(--r,0deg)) translateY(var(--y,0px))}}
+@keyframes kfChip{from{opacity:0;transform:translateY(18px) rotate(calc(var(--r) * 5)) scale(.7)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes kfRise{from{opacity:0;transform:translateX(-50%) translateY(30%)}to{opacity:1;transform:translateX(-50%)}}
+
+/* corte de cena ao clicar no menu do topo */
+.kf-cut{position:fixed;inset:0;z-index:280;background:#07080E;color:#F2F1EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;
+  clip-path:inset(0 100% 0 0);transition:clip-path .3s cubic-bezier(.7,0,.25,1)}
+.kf-cut.in{clip-path:inset(0 0 0 0)}
+.kf-cut.out{clip-path:inset(0 0 0 100%);transition-duration:.38s}
+.kf-cut .mono{color:var(--acc)}
+.kf-cut b{font-family:var(--f-display);font-weight:400;font-size:clamp(48px,9vw,120px);line-height:.95;text-shadow:.04em .05em 0 var(--mat)}
+.kf-cut__tc{color:rgba(242,241,236,.55)!important}
+@media (prefers-reduced-motion:reduce){.kf-in,.kf-cut{display:none}html.hero-wait .hero-in>*,html.hero-wait .watermark,html.hero-wait .nav{opacity:1}}
 
 .bomb{position:absolute;inset:0;z-index:3;pointer-events:none}
 .stk{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:auto;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;
@@ -3797,6 +3902,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 <script src="imersivo.js"></script>
 <script src="artista.js"></script>
 <script src="i18n.js"></script>
+<script src="intro.js"></script>
 
 </body>
 </html>

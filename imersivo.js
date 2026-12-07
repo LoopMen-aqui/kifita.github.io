@@ -76,7 +76,8 @@
   const bt=document.getElementById('bastidores'), track=document.getElementById('bt-track'), btBar=document.getElementById('bt-bar');
   const cards=track?[...track.children]:[]; const vids=bt?[...bt.querySelectorAll('video')]:[];
   let trackW=0, btIn=false;
-  function sizeBt(){ if(!bt) return; trackW=track.scrollWidth; const extra=Math.max(0,trackW-vw+Math.max(16,(vw-1180)/2)); bt.style.height=(vh+extra*1.1)+'px'; bt._extra=extra; }
+  // mede pelo layout (offsetLeft/offsetWidth), não por scrollWidth: o giro 3D das cartas infla o scrollWidth e a faixa passava do fim no celular
+  function sizeBt(){ if(!bt) return; const last=cards[cards.length-1]; trackW=last?last.offsetLeft+last.offsetWidth:track.scrollWidth; const extra=Math.max(0,trackW-vw+Math.max(16,(vw-1180)/2)); bt.style.height=(vh+extra*1.1)+'px'; bt._extra=extra; }
   function drawBt(){
     if(!bt) return;
     const r=bt.getBoundingClientRect(), span=bt.offsetHeight-vh, p=span>0?clamp(-r.top/span,0,1):0;
